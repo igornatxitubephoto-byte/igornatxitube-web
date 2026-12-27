@@ -30,7 +30,10 @@ export default function HomePage() {
           setActiveSeries(found);
           setView("series");
         }
-      } else if (["proyectos", "portfolio", "viajes", "indice", "bio"].includes(hash)) {
+      } else if (hash === "proyectos" || hash.startsWith("proyectos/")) {
+        setActiveSeries(null);
+        setView("proyectos");
+      } else if (["portfolio", "viajes", "indice", "bio"].includes(hash)) {
         setActiveSeries(null);
         setView(hash as View);
       }
@@ -135,8 +138,14 @@ export default function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
               {visibleItems.map((item) => (
                 <article key={item.id} onClick={() => openSeries(item)} className="group cursor-pointer space-y-3.5">
-                  <div className="bg-[#141414] overflow-hidden border border-white/[0.05]">
-                    <img src={item.cover} alt={item.title[lang]} className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.015] transition duration-500" />
+                  <div className="relative bg-[#141414] overflow-hidden border border-white/[0.05]">
+                    <img src={item.cover} alt={item.title[lang]} className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.02] transition duration-500" />
+                    <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center p-6 text-center">
+                      <span className="text-[13px] uppercase tracking-[0.2em] text-white font-normal">{item.title[lang]}</span>
+                      <span className="mt-2 text-[11px] tracking-widest text-white/75 border-b border-white/40 pb-0.5">
+                        {lang === "es" ? "Ver galería →" : "View gallery →"}
+                      </span>
+                    </div>
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-baseline justify-between gap-4">
@@ -175,6 +184,7 @@ export default function HomePage() {
       <footer className="border-t border-white/[0.06] py-6 px-6 text-[12px] text-[#666666]">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>© {new Date().getFullYear()} Igor Natxitube</span>
+
           <span>Instagram · @igornatxitube</span>
         </div>
       </footer>
