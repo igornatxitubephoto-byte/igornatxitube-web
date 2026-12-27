@@ -1,44 +1,31 @@
-import { Analytics } from '@vercel/analytics/next'
-import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
-import { SiteHeader } from '@/components/site-header'
-import { LangProvider } from '@/components/lang-provider'
-import { buildTree, getAllSeries, localizeSeries, SECTIONS, seriesHref, type Section, type SeriesNode } from '@/lib/cms'
-import type { IndexChapter, IndexItem } from '@/components/index-overlay'
-import type { Lang } from '@/lib/i18n'
-import { getI18n } from '@/lib/lang'
-import './globals.css'
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
 
-const _inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500"] });
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Igor Natxitube — Fotografía antropológica',
-    template: '%s — Igor Natxitube',
-  },
+  title: "Igor Natxitube — Fotografía Documental y Antropológica",
   description:
-    'Archivo fotográfico de Igor Natxitube: peregrinaciones, rituales y rostros del homo sapiens. Proyectos, portfolio y viajes.',
-  generator: 'v0.app',
-  icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
-    apple: '/apple-icon.png',
-  },
-}
+    "Archivo documental, antropológico y de montaña de Igor Natxitube. Proyectos editoriales, reportajes monográficos y crónicas visuales.",
+};
 
-export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#0e0e0e',
-}
-
-function toItems(nodes: SeriesNode[], lang: Lang, depth = 0): IndexItem[] {
-  return nodes.flatMap((n) => {
-    const { title, period } = localizeSeries(n.entry, lang)
-    return [{ title, href: seriesHref(n.entry), period, depth }, ...toItems(n.children, lang, depth + 1)]
-  })
-}
-
-export default async function RootLayout({
+export default function RootLayout({
   children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es" className="dark">
+      <body
+        className={`${inter.className} bg-[#0E0E0E] text-[#EDEDED] antialiased selection:bg-white/20 selection:text-white`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
+
 }: Readonly<{
   children: React.ReactNode
 }>) {
