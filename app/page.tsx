@@ -3,15 +3,19 @@
 import React, { useState } from "react";
 import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
 import { ProyectosView } from "./proyectos-view";
+import { Slideshow } from "./slideshow";
 import { SubViews } from "./subviews";
 
 export type Lang = "es" | "en";
 export type View = "home" | "proyectos" | "portfolio" | "viajes" | "indice" | "bio" | "series";
 
+const HERO_PHOTOS = Array.from({ length: 25 }, (_, i) => `/images/portada/${String(i + 1).padStart(2, "0")}.jpg`);
+
 export default function HomePage() {
   const [lang, setLang] = useState<Lang>("es");
   const [view, setView] = useState<View>("home");
   const [activeSeries, setActiveSeries] = useState<SeriesItem | null>(null);
+  const [showContactModal, setShowContactModal] = useState(false);
 
   const openSeries = (item: SeriesItem) => {
     setActiveSeries(item);
@@ -40,7 +44,8 @@ export default function HomePage() {
           <button onClick={() => navigate("home")} className="uppercase tracking-[0.22em] text-[#EDEDED] hover:opacity-75 transition font-normal">
             IGOR NATXITUBE
           </button>
-          <nav className="flex items-center gap-4 md:gap-7 text-[#8A8A8A]">
+
+          <nav className="flex items-center gap-4 md:gap-6 text-[#8A8A8A]">
             <button onClick={() => navigate("proyectos")} className={`hover:text-[#EDEDED] transition ${view === "proyectos" ? "text-[#EDEDED]" : ""}`}>
               {lang === "es" ? "Proyectos" : "Projects"}
             </button>
@@ -56,10 +61,16 @@ export default function HomePage() {
             <button onClick={() => navigate("bio")} className={`hover:text-[#EDEDED] transition ${view === "bio" ? "text-[#EDEDED]" : ""}`}>
               Bio
             </button>
-            <div className="pl-3 border-l border-white/10 flex items-center gap-1.5 text-[11px] tracking-widest">
-              <button onClick={() => setLang("es")} className={lang === "es" ? "text-[#EDEDED] font-medium" : "text-[#666666]"}>ES</button>
-              <span className="text-[#444444]">|</span>
-              <button onClick={() => setLang("en")} className={lang === "en" ? "text-[#EDEDED] font-medium" : "text-[#666666]"}>EN</button>
+
+            <div className="pl-3 border-l border-white/10 flex items-center gap-4">
+              <button onClick={() => setShowContactModal(true)} className="text-[#EDEDED] hover:opacity-75 transition text-[12px] tracking-wider">
+                {lang === "es" ? "Contacto" : "Contact"}
+              </button>
+              <div className="flex items-center gap-1.5 text-[11px] tracking-widest">
+                <button onClick={() => setLang("es")} className={lang === "es" ? "text-[#EDEDED] font-medium" : "text-[#666666]"}>ES</button>
+                <span className="text-[#444444]">|</span>
+                <button onClick={() => setLang("en")} className={lang === "en" ? "text-[#EDEDED] font-medium" : "text-[#666666]"}>EN</button>
+              </div>
             </div>
           </nav>
         </div>
@@ -67,16 +78,15 @@ export default function HomePage() {
 
       <main className="flex-1">
         {view === "home" && (
-          <section className="max-w-5xl mx-auto px-6 py-14 md:py-20 flex flex-col items-center justify-center min-h-[calc(100vh-7rem)]">
-            <div className="w-full max-w-3xl bg-[#141414] border border-white/[0.06] overflow-hidden">
-              <img src="/images/portada.jpg" alt="Igor Natxitube" className="w-full h-auto max-h-[68vh] object-contain mx-auto block" />
+          <section className="max-w-5xl mx-auto px-6 py-12 md:py-16 flex flex-col items-center justify-center min-h-[calc(100vh-7rem)]">
+            <div className="w-full max-w-4xl">
+              <Slideshow images={HERO_PHOTOS} alt="Igor Natxitube" aspectClass="max-h-[72vh]" intervalMs={4500} />
             </div>
-            <div className="mt-8 text-center space-y-2">
-              <p className="text-[13px] tracking-[0.2em] uppercase text-[#EDEDED]">Igor Natxitube</p>
+            <div className="mt-7 text-center space-y-2">
               <p className="text-[13px] text-[#8A8A8A]">
                 {lang === "es" ? "Fotografía documental, antropológica y de montaña" : "Documentary, anthropological & mountain photography"}
               </p>
-              <div className="pt-3 flex items-center justify-center gap-6">
+              <div className="pt-2 flex items-center justify-center gap-6">
                 <button onClick={() => navigate("proyectos")} className="text-[13px] text-[#EDEDED] border-b border-white/30 pb-0.5 hover:border-white transition">
                   {lang === "es" ? "Entrar al archivo →" : "Enter archive →"}
                 </button>
@@ -118,12 +128,28 @@ export default function HomePage() {
         <SubViews view={view} lang={lang} activeSeries={activeSeries} onOpenSeries={openSeries} onNavigate={navigate} onNextSeries={nextSeries} />
       </main>
 
+      {showContactModal && (
+        <div onClick={() => setShowContactModal(false)} className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-6">
+          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md bg-[#141414] border border-white/15 p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <h2 className="text-[14px] uppercase tracking-[0.18em] text-[#EDEDED]">
+                {lang === "es" ? "Contacto · Igor Natxitube" : "Contact · Igor Natxitube"}
+              </h2>
+              <button onClick={() => setShowContactModal(false)} className="text-[#8A8A8A] hover:text-white text-lg">✕</button>
+            </div>
+            <div className="space-y-3 text-[14px] text-[#D8D8D8]">
+              <p><span className="text-[#8A8A8A]">Email: </span>igornatxitube@gmail.com</p>
+              <p><span className="text-[#8A8A8A]">Instagram: </span>@igornatxitube</p>
+              <p><span className="text-[#8A8A8A]">{lang === "es" ? "Teléfono: " : "Phone: "}</span>+34 625 254 303</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       <footer className="border-t border-white/[0.06] py-6 px-6 text-[12px] text-[#666666]">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>© {new Date().getFullYear()} Igor Natxitube</span>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#AAAAAA] transition">
-            Instagram · @igornatxitube
-          </a>
+          <span>Instagram · @igornatxitube</span>
         </div>
       </footer>
     </div>
