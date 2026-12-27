@@ -186,7 +186,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
           {!kumbhOpen && (
             <FolderCard
-              cover="/images/proyectos/PORTADA_HINDUISMO.jpg"
+              cover="/images/proyectos/PORTADA_KMELA.jpg"
               title={BRANCH_TEXTS.kumbhMela.title[lang]}
               subtitle="Haridwar · Nashik · Ujjain · Prayagraj"
               badge="2010 – 2019 (4)"
