@@ -69,10 +69,10 @@ export const PROYECTOS_DATA: SeriesItem[] = [
     title: { es: "Thaipusam - Malasia", en: "Thaipusam - Malaysia" },
     location: { es: "Cuevas de Batu, Malasia", en: "Batu Caves, Malaysia" },
     wip: true,
-    cover: "/images/proyectos/thaipusam/01.jpg",
+    cover: "/images/proyectos/PORTADA_THAIPUSAM.jpg",
     intro: { es: "Peregrinación y penitencia ritual de la diáspora tamil en honor al dios Murugan.", en: "Pilgrimage and ritual penance of the Tamil diaspora in honor of Lord Murugan." },
     fullText: { es: "Su origen nos lleva al Estado indio de Tamil Nadu, desde donde muchos indios fueron llevados durante la época colonial británica a Malasia.", en: "Its origin traces back to the Indian state of Tamil Nadu, from where many Indians were brought to Malaysia during the British colonial era." },
-    photos: [{ src: "/images/proyectos/thaipusam/01.jpg" }],
+    photos: [{ src: "/images/proyectos/PORTADA_THAIPUSAM.jpg" }],
   },
   {
     id: "saintes-maries",
