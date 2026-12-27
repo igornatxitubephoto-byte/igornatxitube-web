@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
+import { Header } from "./header";
 import { ProyectosView } from "./proyectos-view";
 import { Slideshow } from "./slideshow";
 import { SubViews } from "./subviews";
@@ -13,16 +14,13 @@ export default function HomePage() {
   const [lang, setLang] = useState<Lang>("es");
   const [view, setView] = useState<View>("home");
   const [activeSeries, setActiveSeries] = useState<SeriesItem | null>(null);
-  const [showContactModal, setShowContactModal] = useState(false);
   const [heroPhotos, setHeroPhotos] = useState<string[]>(["/images/portada/01.jpg"]);
 
   useEffect(() => {
     fetch("/api/photos?folder=portada")
       .then((res) => res.json())
       .then((data) => {
-        if (Array.isArray(data.photos) && data.photos.length > 0) {
-          setHeroPhotos(data.photos);
-        }
+        if (Array.isArray(data.photos) && data.photos.length > 0) setHeroPhotos(data.photos);
       })
       .catch(() => {});
   }, []);
@@ -34,8 +32,7 @@ export default function HomePage() {
         setView("home");
         setActiveSeries(null);
       } else if (hash.startsWith("series/")) {
-        const id = hash.replace("series/", "");
-        const found = ARCHIVE.find((s) => s.id === id);
+        const found = ARCHIVE.find((s) => s.id === hash.replace("series/", ""));
         if (found) {
           setActiveSeries(found);
           setView("series");
@@ -48,7 +45,6 @@ export default function HomePage() {
         setView(hash as View);
       }
     };
-
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
     return () => window.removeEventListener("hashchange", syncFromHash);
@@ -78,42 +74,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#0E0E0E] text-[#EDEDED] flex flex-col">
-      <header className="sticky top-0 z-40 bg-[#0E0E0E]/90 backdrop-blur-sm border-b border-white/[0.06]">
-        <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between text-[13px] tracking-wide">
-          <button onClick={() => navigate("home")} className="uppercase tracking-[0.22em] text-[#EDEDED] hover:opacity-75 transition font-normal">
-            IGOR NATXITUBE
-          </button>
-
-          <nav className="flex items-center gap-4 md:gap-6 text-[#8A8A8A]">
-            <button onClick={() => navigate("proyectos")} className={`hover:text-[#EDEDED] transition ${view === "proyectos" ? "text-[#EDEDED]" : ""}`}>
-              {lang === "es" ? "Proyectos" : "Projects"}
-            </button>
-            <button onClick={() => navigate("portfolio")} className={`hover:text-[#EDEDED] transition ${view === "portfolio" ? "text-[#EDEDED]" : ""}`}>
-              Portfolio
-            </button>
-            <button onClick={() => navigate("viajes")} className={`hover:text-[#EDEDED] transition ${view === "viajes" ? "text-[#EDEDED]" : ""}`}>
-              {lang === "es" ? "Viajes" : "Journeys"}
-            </button>
-            <button onClick={() => navigate("indice")} className={`hover:text-[#EDEDED] transition ${view === "indice" ? "text-[#EDEDED]" : ""}`}>
-              {lang === "es" ? "Índice" : "Index"}
-            </button>
-            <button onClick={() => navigate("bio")} className={`hover:text-[#EDEDED] transition ${view === "bio" ? "text-[#EDEDED]" : ""}`}>
-              Bio
-            </button>
-
-            <div className="pl-3 border-l border-white/10 flex items-center gap-4">
-              <button onClick={() => setShowContactModal(true)} className="text-[#EDEDED] hover:opacity-75 transition text-[12px] tracking-wider">
-                {lang === "es" ? "Contacto" : "Contact"}
-              </button>
-              <div className="flex items-center gap-1.5 text-[11px] tracking-widest">
-                <button onClick={() => setLang("es")} className={lang === "es" ? "text-[#EDEDED] font-medium" : "text-[#666666]"}>ES</button>
-                <span className="text-[#444444]">|</span>
-                <button onClick={() => setLang("en")} className={lang === "en" ? "text-[#EDEDED] font-medium" : "text-[#666666]"}>EN</button>
-              </div>
-            </div>
-          </nav>
-        </div>
-      </header>
+      <Header lang={lang} view={view} onLang={setLang} onNavigate={navigate} />
 
       <main className="flex-1">
         {view === "home" && (
@@ -173,28 +134,12 @@ export default function HomePage() {
         <SubViews view={view} lang={lang} activeSeries={activeSeries} onOpenSeries={openSeries} onNavigate={navigate} onNextSeries={nextSeries} />
       </main>
 
-      {showContactModal && (
-        <div onClick={() => setShowContactModal(false)} className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-6">
-          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md bg-[#141414] border border-white/15 p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <h2 className="text-[14px] uppercase tracking-[0.18em] text-[#EDEDED]">
-                {lang === "es" ? "Contacto · Igor Natxitube" : "Contact · Igor Natxitube"}
-              </h2>
-              <button onClick={() => setShowContactModal(false)} className="text-[#8A8A8A] hover:text-white text-lg">✕</button>
-            </div>
-            <div className="space-y-3 text-[14px] text-[#D8D8D8]">
-              <p><span className="text-[#8A8A8A]">Email: </span>igornatxitube@gmail.com</p>
-              <p><span className="text-[#8A8A8A]">Instagram: </span>@igornatxitube</p>
-              <p><span className="text-[#8A8A8A]">{lang === "es" ? "Teléfono: " : "Phone: "}</span>+34 625 254 303</p>
-            </div>
-          </div>
+      <div className="border-t border-white/[0.06] py-6 px-6 text-[12px] text-[#666666]">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span>© {new Date().getFullYear()} Igor Natxitube</span>
+          <span>Instagram · @igornatxitube</span>
         </div>
-      )}
-
-© {new Date().getFullYear()} Igor Natxitube
-Instagram · @igornatxitube
-
-
-
-);
+      </div>
+    </div>
+  );
 }
