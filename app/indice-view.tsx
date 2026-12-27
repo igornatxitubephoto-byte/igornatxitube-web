@@ -6,6 +6,11 @@ import { BRANCH_TEXTS } from "./branch-texts";
 import { Lang } from "./page";
 
 export function IndiceView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (s: SeriesItem) => void }) {
+  const goToHash = (hash: string) => {
+    window.location.hash = hash;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const renderRow = (s: SeriesItem) => (
     <li key={s.id}>
       <button onClick={() => onOpenSeries(s)} className="w-full py-3 flex items-baseline justify-between gap-4 text-left hover:bg-white/[0.03] transition px-1.5">
@@ -33,20 +38,24 @@ export function IndiceView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (
       <header className="space-y-2 border-b border-white/10 pb-6">
         <h1 className="text-[20px] font-normal tracking-wide">{lang === "es" ? "Índice de obra" : "Index of Works"}</h1>
         <p className="text-[14px] text-[#8A8A8A]">
-          {lang === "es" ? "Estructura completa del archivo con textos descriptivos por rama. Pulsa cualquier galería para abrirla." : "Complete archive structure with descriptive texts per branch. Click any gallery to open."}
+          {lang === "es" ? "Pulsa cualquier rama o galería final para abrirla directamente." : "Click any branch or final gallery to open it directly."}
         </p>
       </header>
 
       <div className="space-y-12">
         <div className="space-y-1.5">
-          <h2 className="text-[17px] font-normal text-[#EDEDED]">{BLOCK_INFO.proyectos.title[lang]}</h2>
+          <button onClick={() => goToHash("proyectos")} className="text-[17px] font-normal text-[#EDEDED] hover:opacity-75 transition text-left">
+            {BLOCK_INFO.proyectos.title[lang]} →
+          </button>
           <p className="text-[13px] text-[#8A8A8A]">{BLOCK_INFO.proyectos.description[lang]}</p>
         </div>
 
         <div className="pl-4 md:pl-6 border-l border-white/15 space-y-7">
           <div className="space-y-2 max-w-[65ch]">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h3 className="text-[14px] uppercase tracking-[0.14em] text-[#CCCCCC]">{BRANCH_TEXTS.migraciones.title[lang]}</h3>
+              <button onClick={() => goToHash("proyectos/migraciones")} className="text-[14px] uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-white transition text-left">
+                {BRANCH_TEXTS.migraciones.title[lang]} →
+              </button>
               <WipBadge />
             </div>
             <p className="text-[13px] leading-relaxed text-[#8A8A8A]">{BRANCH_TEXTS.migraciones.description[lang]}</p>
@@ -54,12 +63,16 @@ export function IndiceView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (
 
           <div className="pl-4 md:pl-6 border-l border-white/10 space-y-5">
             <div className="space-y-1.5 max-w-[62ch]">
-              <h4 className="text-[14px] font-normal text-[#D4D4D4]">{BRANCH_TEXTS.hinduismo.title[lang]}</h4>
+              <button onClick={() => goToHash("proyectos/migraciones/hinduismo")} className="text-[14px] font-normal text-[#D4D4D4] hover:text-white transition text-left">
+                {BRANCH_TEXTS.hinduismo.title[lang]} →
+              </button>
               <p className="text-[13px] leading-relaxed text-[#7E7E7E]">{BRANCH_TEXTS.hinduismo.description[lang]}</p>
             </div>
             <div className="pl-4 md:pl-6 border-l border-white/10 space-y-3">
               <div className="space-y-1 max-w-[60ch]">
-                <p className="text-[13px] font-normal text-[#BDBDBD]">{BRANCH_TEXTS.kumbhMela.title[lang]}</p>
+                <button onClick={() => goToHash("proyectos/migraciones/hinduismo/kumbh-mela")} className="text-[13px] font-normal text-[#BDBDBD] hover:text-white transition text-left">
+                  {BRANCH_TEXTS.kumbhMela.title[lang]} →
+                </button>
                 <p className="text-[12px] leading-relaxed text-[#777777]">{BRANCH_TEXTS.kumbhMela.description[lang]}</p>
               </div>
               <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
@@ -73,7 +86,9 @@ export function IndiceView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (
 
           <div className="pl-4 md:pl-6 border-l border-white/10 space-y-3">
             <div className="space-y-1.5 max-w-[62ch]">
-              <h4 className="text-[14px] font-normal text-[#D4D4D4]">{BRANCH_TEXTS.cristianismo.title[lang]}</h4>
+              <button onClick={() => goToHash("proyectos/migraciones/cristianismo")} className="text-[14px] font-normal text-[#D4D4D4] hover:text-white transition text-left">
+                {BRANCH_TEXTS.cristianismo.title[lang]} →
+              </button>
               <p className="text-[13px] leading-relaxed text-[#7E7E7E]">{BRANCH_TEXTS.cristianismo.description[lang]}</p>
             </div>
             <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
@@ -86,7 +101,9 @@ export function IndiceView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (
           <div key={b.key} className="pl-4 md:pl-6 border-l border-white/15 space-y-4">
             <div className="space-y-2 max-w-[65ch]">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h3 className="text-[14px] uppercase tracking-[0.14em] text-[#CCCCCC]">{b.text.title[lang]}</h3>
+                <button onClick={() => goToHash(`proyectos/${b.key}`)} className="text-[14px] uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-white transition text-left">
+                  {b.text.title[lang]} →
+                </button>
                 <WipBadge />
               </div>
               <p className="text-[13px] leading-relaxed text-[#8A8A8A]">{b.text.description[lang]}</p>
@@ -101,7 +118,9 @@ export function IndiceView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (
       {(["portfolio", "viajes"] as const).map((blockKey) => (
         <div key={blockKey} className="space-y-5">
           <div className="space-y-1.5">
-            <h2 className="text-[17px] font-normal text-[#EDEDED]">{BLOCK_INFO[blockKey].title[lang]}</h2>
+            <button onClick={() => goToHash(blockKey)} className="text-[17px] font-normal text-[#EDEDED] hover:opacity-75 transition text-left">
+              {BLOCK_INFO[blockKey].title[lang]} →
+            </button>
             <p className="text-[13px] text-[#8A8A8A]">{BLOCK_INFO[blockKey].description[lang]}</p>
           </div>
           <div className="pl-4 md:pl-6 border-l border-white/15">
