@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { BLOCK_INFO, SeriesItem } from "./archive";
 import { BioView } from "./bio";
 import { IndiceView } from "./indice-view";
@@ -24,11 +24,26 @@ export function SubViews({
 }) {
   const [expandedText, setExpandedText] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [autoPhotos, setAutoPhotos] = useState<{ src: string }[]>([]);
+
+  useEffect(() => {
+    if (!activeSeries) return;
+    setAutoPhotos(activeSeries.photos);
+    const folder = `${activeSeries.block}/${activeSeries.id}`;
+    fetch(`/api/photos?folder=${encodeURIComponent(folder)}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.photos) && data.photos.length > 0) {
+          setAutoPhotos(data.photos.map((src: string) => ({ src })));
+        }
+      })
+      .catch(() => {});
+  }, [activeSeries]);
 
   if (view === "indice") return <IndiceView lang={lang} onOpenSeries={onOpenSeries} />;
 
   if (view === "series" && activeSeries) {
-    const photos = activeSeries.photos;
+    const photos = autoPhotos.length > 0 ? autoPhotos : activeSeries.photos;
     return (
       <article className="max-w-4xl mx-auto px-6 py-14 md:py-20 space-y-12">
         <header className="max-w-[62ch] space-y-4">
