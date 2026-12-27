@@ -2,15 +2,29 @@
 
 import React from "react";
 import { Lang } from "./page";
+import { Slideshow } from "./slideshow";
+
+const BIO_PHOTOS = [
+  "/images/bio/01.jpg",
+  "/images/bio/02.jpg",
+  "/images/bio/03.jpg",
+  "/images/bio/04.jpg",
+  "/images/bio/05.jpg",
+  "/images/bio/06.jpg",
+  "/images/bio/07.jpg",
+  "/images/bio/08.jpg",
+  "/images/bio/09.jpg",
+  "/images/bio/10.jpg",
+];
 
 export function BioView({ lang }: { lang: Lang }) {
   return (
     <section className="max-w-4xl mx-auto px-6 py-14 md:py-20">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
-        <div className="md:col-span-4 bg-[#141414] border border-white/[0.06]">
-          <img src="/images/igor-retrato.jpg" alt="Igor Natxitube" className="w-full h-auto object-cover" />
+        <div className="md:col-span-5">
+          <Slideshow images={BIO_PHOTOS} alt="Igor Natxitube" aspectClass="max-h-[58vh]" intervalMs={4000} />
         </div>
-        <div className="md:col-span-8 space-y-8 text-[15px] leading-relaxed font-light text-[#D8D8D8]">
+        <div className="md:col-span-7 space-y-8 text-[15px] leading-relaxed font-light text-[#D8D8D8]">
           <div className="space-y-4">
             <h1 className="text-[20px] font-normal text-[#EDEDED]">Igor Natxitube</h1>
             {lang === "es" ? (
@@ -41,12 +55,13 @@ export function BioView({ lang }: { lang: Lang }) {
               </>
             )}
           </div>
-          <div className="pt-6 border-t border-white/10 space-y-2.5 text-[14px]">
+          <div id="contacto" className="pt-6 border-t border-white/10 space-y-2.5 text-[14px]">
             <h2 className="text-[12px] uppercase tracking-[0.18em] text-[#8A8A8A]">
               {lang === "es" ? "Contacto editorial y prensa" : "Editorial & Press Contact"}
             </h2>
             <p className="text-[#EDEDED]">Email: igornatxitube@gmail.com</p>
             <p className="text-[#EDEDED]">Instagram: @igornatxitube</p>
+            <p className="text-[#EDEDED]">{lang === "es" ? "Teléfono: +34 625 254 303" : "Phone: +34 625 254 303"}</p>
           </div>
         </div>
       </div>
