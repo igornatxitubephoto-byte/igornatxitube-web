@@ -1,0 +1,116 @@
+"use client";
+
+import React from "react";
+import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
+import { BRANCH_TEXTS } from "./branch-texts";
+import { Lang } from "./page";
+
+export function IndiceView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (s: SeriesItem) => void }) {
+  const renderRow = (s: SeriesItem) => (
+    <li key={s.id}>
+      <button onClick={() => onOpenSeries(s)} className="w-full py-3 flex items-baseline justify-between gap-4 text-left hover:bg-white/[0.03] transition px-1.5">
+        <span className="text-[14px] text-[#EDEDED]">{s.title[lang]}</span>
+        <span className="text-[12px] text-[#8A8A8A] shrink-0">
+          {s.location[lang]}
+          {s.years ? ` · ${s.years}` : ""}
+        </span>
+      </button>
+    </li>
+  );
+
+  const WipBadge = () => (
+    <span className="text-[10px] uppercase tracking-[0.14em] text-[#A8A8A8] border border-white/15 px-1.5 py-0.5">Work in progress</span>
+  );
+
+  const branches = [
+    { key: "vidas-de-sal" as const, text: BRANCH_TEXTS.vidasDeSal },
+    { key: "potosi" as const, text: BRANCH_TEXTS.potosi },
+    { key: "pachamama" as const, text: BRANCH_TEXTS.pachamama },
+  ];
+
+  return (
+    <section className="max-w-4xl mx-auto px-6 py-14 md:py-20 space-y-16">
+      <header className="space-y-2 border-b border-white/10 pb-6">
+        <h1 className="text-[20px] font-normal tracking-wide">{lang === "es" ? "Índice de obra" : "Index of Works"}</h1>
+        <p className="text-[14px] text-[#8A8A8A]">
+          {lang === "es" ? "Estructura completa del archivo con textos descriptivos por rama. Pulsa cualquier galería para abrirla." : "Complete archive structure with descriptive texts per branch. Click any gallery to open."}
+        </p>
+      </header>
+
+      <div className="space-y-12">
+        <div className="space-y-1.5">
+          <h2 className="text-[17px] font-normal text-[#EDEDED]">{BLOCK_INFO.proyectos.title[lang]}</h2>
+          <p className="text-[13px] text-[#8A8A8A]">{BLOCK_INFO.proyectos.description[lang]}</p>
+        </div>
+
+        <div className="pl-4 md:pl-6 border-l border-white/15 space-y-7">
+          <div className="space-y-2 max-w-[65ch]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h3 className="text-[14px] uppercase tracking-[0.14em] text-[#CCCCCC]">{BRANCH_TEXTS.migraciones.title[lang]}</h3>
+              <WipBadge />
+            </div>
+            <p className="text-[13px] leading-relaxed text-[#8A8A8A]">{BRANCH_TEXTS.migraciones.description[lang]}</p>
+          </div>
+
+          <div className="pl-4 md:pl-6 border-l border-white/10 space-y-5">
+            <div className="space-y-1.5 max-w-[62ch]">
+              <h4 className="text-[14px] font-normal text-[#D4D4D4]">{BRANCH_TEXTS.hinduismo.title[lang]}</h4>
+              <p className="text-[13px] leading-relaxed text-[#7E7E7E]">{BRANCH_TEXTS.hinduismo.description[lang]}</p>
+            </div>
+            <div className="pl-4 md:pl-6 border-l border-white/10 space-y-3">
+              <div className="space-y-1 max-w-[60ch]">
+                <p className="text-[13px] font-normal text-[#BDBDBD]">{BRANCH_TEXTS.kumbhMela.title[lang]}</p>
+                <p className="text-[12px] leading-relaxed text-[#777777]">{BRANCH_TEXTS.kumbhMela.description[lang]}</p>
+              </div>
+              <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
+                {ARCHIVE.filter((s) => s.group === "kumbh-mela").map(renderRow)}
+              </ul>
+            </div>
+            <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
+              {ARCHIVE.filter((s) => s.subBranch === "hinduismo" && !s.group).map(renderRow)}
+            </ul>
+          </div>
+
+          <div className="pl-4 md:pl-6 border-l border-white/10 space-y-3">
+            <div className="space-y-1.5 max-w-[62ch]">
+              <h4 className="text-[14px] font-normal text-[#D4D4D4]">{BRANCH_TEXTS.cristianismo.title[lang]}</h4>
+              <p className="text-[13px] leading-relaxed text-[#7E7E7E]">{BRANCH_TEXTS.cristianismo.description[lang]}</p>
+            </div>
+            <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
+              {ARCHIVE.filter((s) => s.subBranch === "cristianismo").map(renderRow)}
+            </ul>
+          </div>
+        </div>
+
+        {branches.map((b) => (
+          <div key={b.key} className="pl-4 md:pl-6 border-l border-white/15 space-y-4">
+            <div className="space-y-2 max-w-[65ch]">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h3 className="text-[14px] uppercase tracking-[0.14em] text-[#CCCCCC]">{b.text.title[lang]}</h3>
+                <WipBadge />
+              </div>
+              <p className="text-[13px] leading-relaxed text-[#8A8A8A]">{b.text.description[lang]}</p>
+            </div>
+            <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
+              {ARCHIVE.filter((s) => s.branch === b.key).map(renderRow)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      {(["portfolio", "viajes"] as const).map((blockKey) => (
+        <div key={blockKey} className="space-y-5">
+          <div className="space-y-1.5">
+            <h2 className="text-[17px] font-normal text-[#EDEDED]">{BLOCK_INFO[blockKey].title[lang]}</h2>
+            <p className="text-[13px] text-[#8A8A8A]">{BLOCK_INFO[blockKey].description[lang]}</p>
+          </div>
+          <div className="pl-4 md:pl-6 border-l border-white/15">
+            <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
+              {ARCHIVE.filter((s) => s.block === blockKey).map(renderRow)}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
