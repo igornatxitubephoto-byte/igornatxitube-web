@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
 import { BRANCH_TEXTS } from "./branch-texts";
 import { Lang } from "./page";
@@ -9,6 +9,30 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
   const [branch, setBranch] = useState<string | null>(null);
   const [subBranch, setSubBranch] = useState<string | null>(null);
   const [kumbhOpen, setKumbhOpen] = useState(false);
+
+  useEffect(() => {
+    const syncProyectosHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (!hash.startsWith("proyectos")) return;
+      const parts = hash.split("/");
+      setBranch(parts[1] || null);
+      setSubBranch(parts[2] || null);
+      setKumbhOpen(parts[3] === "kumbh-mela");
+    };
+
+    syncProyectosHash();
+    window.addEventListener("hashchange", syncProyectosHash);
+    return () => window.removeEventListener("hashchange", syncProyectosHash);
+  }, []);
+
+  const goPath = (nextBranch: string | null, nextSub: string | null = null, nextKumbh = false) => {
+    setBranch(nextBranch);
+    setSubBranch(nextSub);
+    setKumbhOpen(nextKumbh);
+    const segments = ["proyectos", nextBranch, nextSub, nextKumbh ? "kumbh-mela" : null].filter(Boolean);
+    window.location.hash = segments.join("/");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const Wip = () => (
     <span className="text-[10px] uppercase tracking-[0.14em] text-[#A8A8A8] border border-white/15 px-1.5 py-0.5">
@@ -36,13 +60,12 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
   );
 
   const mainBranches = [
-    { id: "migraciones", text: BRANCH_TEXTS.migraciones, cover: "/images/proyectos/PORTADA_MR.jpg", count: 9 },
-    { id: "vidas-de-sal", text: BRANCH_TEXTS.vidasDeSal, cover: "/images/proyectos/PORTADA_VIDAS_D_SAL.jpg", count: 4 },
-    { id: "potosi", text: BRANCH_TEXTS.potosi, cover: "/images/proyectos/PORTADA_POTOSI.jpg", count: 3 },
-    { id: "pachamama", text: BRANCH_TEXTS.pachamama, cover: "/images/proyectos/PORTADA_PACHAMAMA.jpg", count: 3 },
+    { id: "migraciones", text: BRANCH_TEXTS.migraciones, cover: "/images/proyectos/PORTADA_MR.jpg" },
+    { id: "vidas-de-sal", text: BRANCH_TEXTS.vidasDeSal, cover: "/images/proyectos/PORTADA_VIDAS_D_SAL.jpg" },
+    { id: "potosi", text: BRANCH_TEXTS.potosi, cover: "/images/proyectos/PORTADA_POTOSI.jpg" },
+    { id: "pachamama", text: BRANCH_TEXTS.pachamama, cover: "/images/proyectos/PORTADA_PACHAMAMA.jpg" },
   ];
 
-  // NIVEL 1: LAS 4 GRANDES RAMAS DE PROYECTOS
   if (!branch) {
     return (
       <section className="max-w-5xl mx-auto px-6 py-14 md:py-20">
@@ -52,7 +75,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
         </header>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
           {mainBranches.map((b) => (
-            <article key={b.id} onClick={() => setBranch(b.id)} className="group cursor-pointer space-y-3.5">
+            <article key={b.id} onClick={() => goPath(b.id)} className="group cursor-pointer space-y-3.5">
               <div className="bg-[#141414] overflow-hidden border border-white/[0.05]">
                 <img src={b.cover} alt={b.text.title[lang]} className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.015] transition duration-500" />
               </div>
@@ -70,7 +93,6 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
     );
   }
 
-  // NIVEL 2A: MIGRACIONES RELIGIOSAS -> HINDUISMO Y CRISTIANISMO
   if (branch === "migraciones" && !subBranch) {
     const subs = [
       { id: "hinduismo", text: BRANCH_TEXTS.hinduismo, cover: "/images/proyectos/kumbh-mela-2019/01.jpg" },
@@ -79,7 +101,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
     return (
       <section className="max-w-5xl mx-auto px-6 py-14 md:py-20">
         <header className="max-w-2xl mb-12 space-y-3">
-          <button onClick={() => setBranch(null)} className="text-[12px] text-[#8A8A8A] hover:text-[#EDEDED] transition">
+          <button onClick={() => goPath(null)} className="text-[12px] text-[#8A8A8A] hover:text-[#EDEDED] transition">
             ← {BLOCK_INFO.proyectos.title[lang]}
           </button>
           <div className="flex flex-wrap items-center gap-3">
@@ -90,7 +112,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
         </header>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
           {subs.map((sub) => (
-            <article key={sub.id} onClick={() => setSubBranch(sub.id)} className="group cursor-pointer space-y-3.5">
+            <article key={sub.id} onClick={() => goPath("migraciones", sub.id)} className="group cursor-pointer space-y-3.5">
               <div className="bg-[#141414] overflow-hidden border border-white/[0.05]">
                 <img src={sub.cover} alt={sub.text.title[lang]} className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.015] transition duration-500" />
               </div>
@@ -105,7 +127,6 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
     );
   }
 
-  // NIVEL 3A: HINDUISMO -> KUMBH MELA (4 EDICIONES) + THAIPUSAM
   if (branch === "migraciones" && subBranch === "hinduismo") {
     const items = kumbhOpen
       ? ARCHIVE.filter((s) => s.group === "kumbh-mela")
@@ -115,7 +136,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
       <section className="max-w-5xl mx-auto px-6 py-14 md:py-20">
         <header className="max-w-2xl mb-12 space-y-3">
           <button
-            onClick={() => (kumbhOpen ? setKumbhOpen(false) : setSubBranch(null))}
+            onClick={() => (kumbhOpen ? goPath("migraciones", "hinduismo", false) : goPath("migraciones"))}
             className="text-[12px] text-[#8A8A8A] hover:text-[#EDEDED] transition"
           >
             ← {kumbhOpen ? BRANCH_TEXTS.hinduismo.title[lang] : BRANCH_TEXTS.migraciones.title[lang]}
@@ -133,7 +154,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
           {!kumbhOpen && (
-            <article onClick={() => setKumbhOpen(true)} className="group cursor-pointer space-y-3.5">
+            <article onClick={() => goPath("migraciones", "hinduismo", true)} className="group cursor-pointer space-y-3.5">
               <div className="bg-[#141414] overflow-hidden border border-white/[0.05]">
                 <img src="/images/proyectos/kumbh-mela-2019/01.jpg" alt="Kumbh Mela" className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.015] transition duration-500" />
               </div>
@@ -152,7 +173,6 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
     );
   }
 
-  // NIVEL 2B / 3B: CRISTIANISMO, VIDAS DE SAL, POTOSÍ O PACHAMAMA
   const activeText =
     subBranch === "cristianismo"
       ? BRANCH_TEXTS.cristianismo
@@ -171,7 +191,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
     <section className="max-w-5xl mx-auto px-6 py-14 md:py-20">
       <header className="max-w-2xl mb-12 space-y-3">
         <button
-          onClick={() => (subBranch ? setSubBranch(null) : setBranch(null))}
+          onClick={() => (subBranch ? goPath("migraciones") : goPath(null))}
           className="text-[12px] text-[#8A8A8A] hover:text-[#EDEDED] transition"
         >
           ← {subBranch ? BRANCH_TEXTS.migraciones.title[lang] : BLOCK_INFO.proyectos.title[lang]}
