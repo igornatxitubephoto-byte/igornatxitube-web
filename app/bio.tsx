@@ -1,28 +1,28 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Lang } from "./page";
 import { Slideshow } from "./slideshow";
 
-const BIO_PHOTOS = [
-  "/images/bio/01.jpg",
-  "/images/bio/02.jpg",
-  "/images/bio/03.jpg",
-  "/images/bio/04.jpg",
-  "/images/bio/05.jpg",
-  "/images/bio/06.jpg",
-  "/images/bio/07.jpg",
-  "/images/bio/08.jpg",
-  "/images/bio/09.jpg",
-  "/images/bio/10.jpg",
-];
-
 export function BioView({ lang }: { lang: Lang }) {
+  const [bioPhotos, setBioPhotos] = useState<string[]>(["/images/bio/01.jpg"]);
+
+  useEffect(() => {
+    fetch("/api/photos?folder=bio")
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.photos) && data.photos.length > 0) {
+          setBioPhotos(data.photos);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <section className="max-w-4xl mx-auto px-6 py-14 md:py-20">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
         <div className="md:col-span-5">
-          <Slideshow images={BIO_PHOTOS} alt="Igor Natxitube" aspectClass="max-h-[58vh]" intervalMs={4000} />
+          <Slideshow images={bioPhotos} alt="Igor Natxitube" aspectClass="max-h-[58vh]" intervalMs={4000} />
         </div>
         <div className="md:col-span-7 space-y-8 text-[15px] leading-relaxed font-light text-[#D8D8D8]">
           <div className="space-y-4">
