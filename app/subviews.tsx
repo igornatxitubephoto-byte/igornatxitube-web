@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
+import { BioView } from "./bio";
 import { Lang, View } from "./page";
 
 export function SubViews({
@@ -23,43 +24,101 @@ export function SubViews({
   const [expandedText, setExpandedText] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  const renderSeriesRow = (s: SeriesItem) => (
+    <li key={s.id}>
+      <button
+        onClick={() => {
+          setSelectedYear("all");
+          setExpandedText(false);
+          onOpenSeries(s);
+        }}
+        className="w-full py-3 flex items-baseline justify-between gap-4 text-left hover:bg-white/[0.03] transition px-1.5"
+      >
+        <span className="text-[14px] text-[#EDEDED]">{s.title[lang]}</span>
+        <span className="text-[12px] text-[#8A8A8A] shrink-0">
+          {s.location[lang]}
+          {s.years ? ` · ${s.years}` : ""}
+        </span>
+      </button>
+    </li>
+  );
+
   if (view === "indice") {
+    const hinduismo = ARCHIVE.filter((s) => s.block === "proyectos" && s.subCategory === "hinduismo");
+    const cristianismo = ARCHIVE.filter((s) => s.block === "proyectos" && s.subCategory === "cristianismo");
+    const otrosProyectos = ARCHIVE.filter((s) => s.block === "proyectos" && !s.subCategory);
+
     return (
-      <section className="max-w-4xl mx-auto px-6 py-14 md:py-20 space-y-14">
+      <section className="max-w-4xl mx-auto px-6 py-14 md:py-20 space-y-16">
         <header className="space-y-2 border-b border-white/10 pb-6">
           <h1 className="text-[20px] font-normal tracking-wide">{lang === "es" ? "Índice de obra" : "Index of Works"}</h1>
           <p className="text-[14px] text-[#8A8A8A]">
             {lang === "es"
-              ? "Sumario completo en tres bloques independientes. Pulsa cualquier serie para abrirla."
-              : "Complete summary in three independent sections. Click any series to open."}
+              ? "Mapa completo del archivo organizado por bloques, ramas temáticas y años. Pulsa cualquier serie para abrirla."
+              : "Complete archive map organized by sections, thematic branches, and years. Click any series to open."}
           </p>
         </header>
-        {(["proyectos", "portfolio", "viajes"] as const).map((blockKey) => (
+
+        <div className="space-y-6">
+          <div className="space-y-1.5">
+            <h2 className="text-[17px] font-normal text-[#EDEDED]">{BLOCK_INFO.proyectos.title[lang]}</h2>
+            <p className="text-[13px] text-[#8A8A8A]">{BLOCK_INFO.proyectos.description[lang]}</p>
+          </div>
+
+          <div className="pl-4 md:pl-6 border-l border-white/15 space-y-6">
+            <div className="space-y-1">
+              <h3 className="text-[14px] uppercase tracking-[0.14em] text-[#CCCCCC]">
+                {lang === "es" ? "Migraciones religiosas" : "Religious Migrations"}
+              </h3>
+              <p className="text-[12px] text-[#777777]">
+                {lang === "es"
+                  ? "Investigación documental sobre peregrinaciones, fe y desplazamiento humano."
+                  : "Documentary research on pilgrimages, faith, and human displacement."}
+              </p>
+            </div>
+
+            <div className="pl-4 md:pl-6 border-l border-white/10 space-y-2.5">
+              <h4 className="text-[13px] font-normal text-[#A8A8A8]">
+                {lang === "es" ? "Hinduismo" : "Hinduism"}
+              </h4>
+              <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
+                {hinduismo.map(renderSeriesRow)}
+              </ul>
+            </div>
+
+            <div className="pl-4 md:pl-6 border-l border-white/10 space-y-2.5">
+              <h4 className="text-[13px] font-normal text-[#A8A8A8]">
+                {lang === "es" ? "Cristianismo" : "Christianity"}
+              </h4>
+              <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
+                {cristianismo.map(renderSeriesRow)}
+              </ul>
+            </div>
+          </div>
+
+          {otrosProyectos.length > 0 && (
+            <div className="pl-4 md:pl-6 border-l border-white/15 space-y-2.5 pt-2">
+              <h3 className="text-[14px] uppercase tracking-[0.14em] text-[#CCCCCC]">
+                {lang === "es" ? "Otros proyectos documentales" : "Other Documentary Projects"}
+              </h3>
+              <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
+                {otrosProyectos.map(renderSeriesRow)}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        {(["portfolio", "viajes"] as const).map((blockKey) => (
           <div key={blockKey} className="space-y-5">
             <div className="space-y-1.5">
-              <h2 className="text-[16px] font-normal text-[#EDEDED]">{BLOCK_INFO[blockKey].title[lang]}</h2>
+              <h2 className="text-[17px] font-normal text-[#EDEDED]">{BLOCK_INFO[blockKey].title[lang]}</h2>
               <p className="text-[13px] text-[#8A8A8A]">{BLOCK_INFO[blockKey].description[lang]}</p>
             </div>
-            <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
-              {ARCHIVE.filter((s) => s.block === blockKey).map((s) => (
-                <li key={s.id}>
-                  <button
-                    onClick={() => {
-                      setSelectedYear("all");
-                      setExpandedText(false);
-                      onOpenSeries(s);
-                    }}
-                    className="w-full py-3.5 flex items-baseline justify-between gap-4 text-left hover:bg-white/[0.03] transition px-1"
-                  >
-                    <span className="text-[14px] text-[#EDEDED]">{s.title[lang]}</span>
-                    <span className="text-[12px] text-[#777777]">
-                      {s.location[lang]}
-                      {s.years ? ` · ${s.years}` : ""}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <div className="pl-4 md:pl-6 border-l border-white/15">
+              <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
+                {ARCHIVE.filter((s) => s.block === blockKey).map(renderSeriesRow)}
+              </ul>
+            </div>
           </div>
         ))}
       </section>
@@ -161,54 +220,7 @@ export function SubViews({
   }
 
   if (view === "bio") {
-    return (
-      <section className="max-w-4xl mx-auto px-6 py-14 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
-          <div className="md:col-span-4 bg-[#141414] border border-white/[0.06]">
-            <img src="/images/igor-retrato.jpg" alt="Igor Natxitube" className="w-full h-auto object-cover" />
-          </div>
-          <div className="md:col-span-8 space-y-8 text-[15px] leading-relaxed font-light text-[#D8D8D8]">
-            <div className="space-y-4">
-              <h1 className="text-[20px] font-normal text-[#EDEDED]">Igor Natxitube</h1>
-              {lang === "es" ? (
-                <>
-                  <p>
-                    Descubrí el mundo de la fotografía a través de la montaña, el alpinismo y la escalada junto a mi
-                    padre, uniendo la aventura con la naturaleza. Tras un viaje a India en 1995, despertó mi fascinación
-                    por el ser humano, enfocando mi trayectoria hacia una «fotografía antropológica» centrada en el{" "}
-                    <em>homo sapiens</em>.
-                  </p>
-                  <p>
-                    Como viajero de largo recorrido y observador de rostros, utilizo la fotografía como herramienta para
-                    contar historias y como filosofía de vida para transformar paisajes imaginarios en fotogramas reales.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p>
-                    I discovered the world of photography through mountains, mountaineering, and rock climbing alongside
-                    my father, uniting adventure with nature. Following a journey to India in 1995, a deep fascination
-                    with human beings awakened, focusing my path on an “anthropological photography” centered on{" "}
-                    <em>homo sapiens</em>.
-                  </p>
-                  <p>
-                    As a long-haul traveler and observer of faces, I use photography as a tool to tell stories and as a
-                    philosophy of life to transform imaginary landscapes into real frames.
-                  </p>
-                </>
-              )}
-            </div>
-            <div className="pt-6 border-t border-white/10 space-y-2.5 text-[14px]">
-              <h2 className="text-[12px] uppercase tracking-[0.18em] text-[#8A8A8A]">
-                {lang === "es" ? "Contacto editorial y prensa" : "Editorial & Press Contact"}
-              </h2>
-              <p className="text-[#EDEDED]">Email: igornatxitube@gmail.com</p>
-              <p className="text-[#EDEDED]">Instagram: @igornatxitube</p>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
+    return <BioView lang={lang} />;
   }
 
   return null;
