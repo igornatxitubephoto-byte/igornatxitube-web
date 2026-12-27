@@ -36,10 +36,10 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
   );
 
   const mainBranches = [
-    { id: "migraciones", text: BRANCH_TEXTS.migraciones, cover: "/images/proyectos/kumbh-mela-2019/01.jpg", count: 9 },
-    { id: "vidas-de-sal", text: BRANCH_TEXTS.vidasDeSal, cover: "/images/proyectos/salinas-grandes/01.jpg", count: 4 },
-    { id: "potosi", text: BRANCH_TEXTS.potosi, cover: "/images/proyectos/potosi-la-mina/01.jpg", count: 3 },
-    { id: "pachamama", text: BRANCH_TEXTS.pachamama, cover: "/images/proyectos/tinku-bolivia/01.jpg", count: 3 },
+    { id: "migraciones", text: BRANCH_TEXTS.migraciones, cover: "/images/PORTADA_MR.jpg", count: 9 },
+    { id: "vidas-de-sal", text: BRANCH_TEXTS.vidasDeSal, cover: "/images/PORTADA_VIDAS_D_SAL.jpg", count: 4 },
+    { id: "potosi", text: BRANCH_TEXTS.potosi, cover: "/images/PORTADA_POTOSI.jpg", count: 3 },
+    { id: "pachamama", text: BRANCH_TEXTS.pachamama, cover: "/images/PORTADA_PACHAMAMA.jpg", count: 3 },
   ];
 
   // NIVEL 1: LAS 4 GRANDES RAMAS DE PROYECTOS
