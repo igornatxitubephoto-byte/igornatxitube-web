@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
+import { ProyectosView } from "./proyectos-view";
 import { SubViews } from "./subviews";
 
 export type Lang = "es" | "en";
@@ -11,7 +12,6 @@ export default function HomePage() {
   const [lang, setLang] = useState<Lang>("es");
   const [view, setView] = useState<View>("home");
   const [activeSeries, setActiveSeries] = useState<SeriesItem | null>(null);
-  const [projectFilter, setProjectFilter] = useState<"all" | "cristianismo" | "hinduismo">("all");
 
   const openSeries = (item: SeriesItem) => {
     setActiveSeries(item);
@@ -21,7 +21,6 @@ export default function HomePage() {
 
   const navigate = (nextView: View) => {
     setActiveSeries(null);
-    setProjectFilter("all");
     setView(nextView);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -32,11 +31,7 @@ export default function HomePage() {
     openSeries(ARCHIVE[(idx + 1) % ARCHIVE.length]);
   };
 
-  const visibleItems = ARCHIVE.filter((item) => {
-    if (item.block !== view) return false;
-    if (view === "proyectos" && projectFilter !== "all") return item.subCategory === projectFilter;
-    return true;
-  });
+  const visibleItems = ARCHIVE.filter((item) => item.block === view);
 
   return (
     <div className="min-h-screen bg-[#0E0E0E] text-[#EDEDED] flex flex-col">
@@ -74,12 +69,7 @@ export default function HomePage() {
         {view === "home" && (
           <section className="max-w-5xl mx-auto px-6 py-14 md:py-20 flex flex-col items-center justify-center min-h-[calc(100vh-7rem)]">
             <div className="w-full max-w-3xl bg-[#141414] border border-white/[0.06] overflow-hidden">
-              <img
-                src="/images/portada.jpg"
-                alt="Igor Natxitube"
-                className="w-full h-auto max-h-[68vh] object-contain mx-auto block"
-                onError={(e) => { (e.currentTarget as HTMLImageElement).src = "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80"; }}
-              />
+              <img src="/images/portada.jpg" alt="Igor Natxitube" className="w-full h-auto max-h-[68vh] object-contain mx-auto block" />
             </div>
             <div className="mt-8 text-center space-y-2">
               <p className="text-[13px] tracking-[0.2em] uppercase text-[#EDEDED]">Igor Natxitube</p>
@@ -98,35 +88,19 @@ export default function HomePage() {
           </section>
         )}
 
-        {(view === "proyectos" || view === "portfolio" || view === "viajes") && (
+        {view === "proyectos" && <ProyectosView lang={lang} onOpenSeries={openSeries} />}
+
+        {(view === "portfolio" || view === "viajes") && (
           <section className="max-w-5xl mx-auto px-6 py-14 md:py-20">
             <header className="max-w-2xl mb-12 space-y-3">
               <h1 className="text-[20px] font-normal tracking-wide text-[#EDEDED]">{BLOCK_INFO[view].title[lang]}</h1>
               <p className="text-[14px] leading-relaxed text-[#8A8A8A]">{BLOCK_INFO[view].description[lang]}</p>
-              {view === "proyectos" && (
-                <div className="pt-3 flex flex-wrap gap-4 text-[12px] text-[#8A8A8A]">
-                  <button onClick={() => setProjectFilter("all")} className={projectFilter === "all" ? "text-[#EDEDED] border-b border-white/40 pb-0.5" : "hover:text-[#CCCCCC]"}>
-                    {lang === "es" ? "Todos (9)" : "All (9)"}
-                  </button>
-                  <button onClick={() => setProjectFilter("hinduismo")} className={projectFilter === "hinduismo" ? "text-[#EDEDED] border-b border-white/40 pb-0.5" : "hover:text-[#CCCCCC]"}>
-                    {lang === "es" ? "Migraciones: Hinduismo" : "Migrations: Hinduism"}
-                  </button>
-                  <button onClick={() => setProjectFilter("cristianismo")} className={projectFilter === "cristianismo" ? "text-[#EDEDED] border-b border-white/40 pb-0.5" : "hover:text-[#CCCCCC]"}>
-                    {lang === "es" ? "Migraciones: Cristianismo" : "Migrations: Christianity"}
-                  </button>
-                </div>
-              )}
             </header>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
               {visibleItems.map((item) => (
                 <article key={item.id} onClick={() => openSeries(item)} className="group cursor-pointer space-y-3.5">
                   <div className="bg-[#141414] overflow-hidden border border-white/[0.05]">
-                    <img
-                      src={item.cover}
-                      alt={item.title[lang]}
-                      className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.015] transition duration-500"
-                      onError={(e) => { (e.currentTarget as HTMLImageElement).src = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80"; }}
-                    />
+                    <img src={item.cover} alt={item.title[lang]} className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.015] transition duration-500" />
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-baseline justify-between gap-4">
