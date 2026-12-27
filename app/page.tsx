@@ -9,13 +9,23 @@ import { SubViews } from "./subviews";
 export type Lang = "es" | "en";
 export type View = "home" | "proyectos" | "portfolio" | "viajes" | "indice" | "bio" | "series";
 
-const HERO_PHOTOS = Array.from({ length: 25 }, (_, i) => `/images/portada/${String(i + 1).padStart(2, "0")}.jpg`);
-
 export default function HomePage() {
   const [lang, setLang] = useState<Lang>("es");
   const [view, setView] = useState<View>("home");
   const [activeSeries, setActiveSeries] = useState<SeriesItem | null>(null);
   const [showContactModal, setShowContactModal] = useState(false);
+  const [heroPhotos, setHeroPhotos] = useState<string[]>(["/images/portada/01.jpg"]);
+
+  useEffect(() => {
+    fetch("/api/photos?folder=portada")
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.photos) && data.photos.length > 0) {
+          setHeroPhotos(data.photos);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -109,7 +119,7 @@ export default function HomePage() {
         {view === "home" && (
           <section className="max-w-5xl mx-auto px-6 py-12 md:py-16 flex flex-col items-center justify-center min-h-[calc(100vh-7rem)]">
             <div className="w-full max-w-4xl">
-              <Slideshow images={HERO_PHOTOS} alt="Igor Natxitube" aspectClass="max-h-[72vh]" intervalMs={4500} />
+              <Slideshow images={heroPhotos} alt="Igor Natxitube" aspectClass="max-h-[72vh]" intervalMs={4500} />
             </div>
             <div className="mt-7 text-center space-y-2">
               <p className="text-[13px] text-[#8A8A8A]">
@@ -181,13 +191,10 @@ export default function HomePage() {
         </div>
       )}
 
-      <footer className="border-t border-white/[0.06] py-6 px-6 text-[12px] text-[#666666]">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>© {new Date().getFullYear()} Igor Natxitube</span>
+© {new Date().getFullYear()} Igor Natxitube
+Instagram · @igornatxitube
 
-          <span>Instagram · @igornatxitube</span>
-        </div>
-      </footer>
-    </div>
-  );
+
+
+);
 }
