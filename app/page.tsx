@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
 import { ProyectosView } from "./proyectos-view";
 import { Slideshow } from "./slideshow";
@@ -17,15 +17,41 @@ export default function HomePage() {
   const [activeSeries, setActiveSeries] = useState<SeriesItem | null>(null);
   const [showContactModal, setShowContactModal] = useState(false);
 
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (!hash || hash === "home") {
+        setView("home");
+        setActiveSeries(null);
+      } else if (hash.startsWith("series/")) {
+        const id = hash.replace("series/", "");
+        const found = ARCHIVE.find((s) => s.id === id);
+        if (found) {
+          setActiveSeries(found);
+          setView("series");
+        }
+      } else if (["proyectos", "portfolio", "viajes", "indice", "bio"].includes(hash)) {
+        setActiveSeries(null);
+        setView(hash as View);
+      }
+    };
+
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
   const openSeries = (item: SeriesItem) => {
     setActiveSeries(item);
     setView("series");
+    window.location.hash = `series/${item.id}`;
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const navigate = (nextView: View) => {
     setActiveSeries(null);
     setView(nextView);
+    window.location.hash = nextView === "home" ? "" : nextView;
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
