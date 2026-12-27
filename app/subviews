@@ -4,6 +4,9 @@ import React, { useState } from "react";
 import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
 import { Lang, View } from "./page";
 
+const EMAIL_LINK = "mailto:" + "igornatxitube@gmail.com";
+const IG_LINK = "https://" + "https://instagram.com";
+
 export function SubViews({
   view,
   lang,
@@ -29,7 +32,9 @@ export function SubViews({
         <header className="space-y-2 border-b border-white/10 pb-6">
           <h1 className="text-[20px] font-normal tracking-wide">{lang === "es" ? "Índice de obra" : "Index of Works"}</h1>
           <p className="text-[14px] text-[#8A8A8A]">
-            {lang === "es" ? "Sumario completo en tres bloques independientes. Pulsa cualquier serie para abrirla." : "Complete summary in three independent sections. Click any series to open."}
+            {lang === "es"
+              ? "Sumario completo en tres bloques independientes. Pulsa cualquier serie para abrirla."
+              : "Complete summary in three independent sections. Click any series to open."}
           </p>
         </header>
         {(["proyectos", "portfolio", "viajes"] as const).map((blockKey) => (
@@ -110,10 +115,6 @@ export function SubViews({
                 src={photo.src}
                 alt={`${activeSeries.title[lang]} — ${index + 1}`}
                 className="max-w-full max-h-[82vh] w-auto h-auto object-contain"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src =
-                    "https://unsplash.com";
-                }}
               />
             </figure>
           ))}
@@ -167,15 +168,7 @@ export function SubViews({
       <section className="max-w-4xl mx-auto px-6 py-14 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
           <div className="md:col-span-4 bg-[#141414] border border-white/[0.06]">
-            <img
-              src="/images/igor-retrato.jpg"
-              alt="Igor Natxitube"
-              className="w-full h-auto object-cover"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src =
-                  "https://unsplash.com";
-              }}
-            />
+            <img src="/images/igor-retrato.jpg" alt="Igor Natxitube" className="w-full h-auto object-cover" />
           </div>
           <div className="md:col-span-8 space-y-8 text-[15px] leading-relaxed font-light text-[#D8D8D8]">
             <div className="space-y-4">
@@ -212,7 +205,18 @@ export function SubViews({
               <h2 className="text-[12px] uppercase tracking-[0.18em] text-[#8A8A8A]">
                 {lang === "es" ? "Contacto editorial y prensa" : "Editorial & Press Contact"}
               </h2>
+              <p>
+                <span className="text-[#8A8A8A]">Email: </span>
+                <a href={EMAIL_LINK} className="text-[#EDEDED] hover:underline">
+                  igornatxitube@gmail.com
+                </a>
+              </p>
+              <p>
+Instagram:
+
+@igornatxitube
 );
 }
+
 return null;
 }
