@@ -46,6 +46,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
     subtitle,
     wip = false,
     badge,
+    actionLabel,
     onClick,
   }: {
     cover: string;
@@ -53,6 +54,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
     subtitle: string;
     wip?: boolean;
     badge?: string;
+    actionLabel: string;
     onClick: () => void;
   }) => (
     <article onClick={onClick} className="group cursor-pointer space-y-3.5">
@@ -63,9 +65,9 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
           className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.02] transition duration-500"
         />
         <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center p-6 text-center">
-          <span className="text-[13px] uppercase tracking-[0.22em] text-white font-normal">{title}</span>
+          <span className="text-[13px] uppercase tracking-[0.2em] text-white font-normal">{title}</span>
           <span className="mt-2 text-[11px] tracking-widest text-white/75 border-b border-white/40 pb-0.5">
-            {lang === "es" ? "Explorar serie →" : "Explore series →"}
+            {actionLabel}
           </span>
         </div>
       </div>
@@ -81,22 +83,15 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
   );
 
   const renderSeriesCard = (item: SeriesItem) => (
-    <article key={item.id} onClick={() => onOpenSeries(item)} className="group cursor-pointer space-y-3.5">
-      <div className="bg-[#141414] overflow-hidden border border-white/[0.05]">
-        <img
-          src={item.cover}
-          alt={item.title[lang]}
-          className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.015] transition duration-500"
-        />
-      </div>
-      <div className="space-y-1">
-        <div className="flex items-baseline justify-between gap-4">
-          <h3 className="text-[15px] font-normal text-[#EDEDED] group-hover:opacity-75 transition">{item.title[lang]}</h3>
-          {item.years && <span className="text-[12px] text-[#6E6E6E] shrink-0">{item.years}</span>}
-        </div>
-        <p className="text-[13px] text-[#8A8A8A]">{item.location[lang]}</p>
-      </div>
-    </article>
+    <FolderCard
+      key={item.id}
+      cover={item.cover}
+      title={item.title[lang]}
+      subtitle={item.location[lang]}
+      badge={item.years}
+      actionLabel={lang === "es" ? "Ver galería →" : "View gallery →"}
+      onClick={() => onOpenSeries(item)}
+    />
   );
 
   const mainBranches = [
@@ -121,6 +116,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
               title={b.text.title[lang]}
               subtitle={b.text.description[lang]}
               wip
+              actionLabel={lang === "es" ? "Explorar serie →" : "Explore series →"}
               onClick={() => goPath(b.id)}
             />
           ))}
@@ -147,12 +143,14 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
             cover="/images/proyectos/PORTADA_HINDUISMO.jpg"
             title={BRANCH_TEXTS.hinduismo.title[lang]}
             subtitle={BRANCH_TEXTS.hinduismo.description[lang]}
+            actionLabel={lang === "es" ? "Explorar serie →" : "Explore series →"}
             onClick={() => goPath("migraciones", "hinduismo")}
           />
           <FolderCard
             cover="/images/proyectos/PORTADA_CRISTIANISMO.jpg"
             title={BRANCH_TEXTS.cristianismo.title[lang]}
             subtitle={BRANCH_TEXTS.cristianismo.description[lang]}
+            actionLabel={lang === "es" ? "Explorar serie →" : "Explore series →"}
             onClick={() => goPath("migraciones", "cristianismo")}
           />
         </div>
@@ -192,6 +190,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
               title={BRANCH_TEXTS.kumbhMela.title[lang]}
               subtitle="Haridwar · Nashik · Ujjain · Prayagraj"
               badge="2010 – 2019 (4)"
+              actionLabel={lang === "es" ? "Explorar serie →" : "Explore series →"}
               onClick={() => goPath("migraciones", "hinduismo", true)}
             />
           )}
