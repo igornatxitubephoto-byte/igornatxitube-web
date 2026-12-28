@@ -25,25 +25,33 @@ export function SubViews({
   const [expandedText, setExpandedText] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [autoPhotos, setAutoPhotos] = useState<{ src: string }[]>([]);
+  const [autoText, setAutoText] = useState<string | null>(null);
 
   useEffect(() => {
     if (!activeSeries) return;
     setAutoPhotos(activeSeries.photos);
-    const folder = `${activeSeries.block}/${activeSeries.id}`;
-    fetch(`/api/photos?folder=${encodeURIComponent(folder)}`)
+    setAutoText(null);
+    const folder = activeSeries.cover.replace(/^\/images\//, "").replace(/\/[^/]+$/, "");
+    fetch(`/api/photos?folder=${encodeURIComponent(folder)}&lang=${lang}`)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data.photos) && data.photos.length > 0) {
           setAutoPhotos(data.photos.map((src: string) => ({ src })));
         }
+        if (typeof data.text === "string" && data.text.length > 0) {
+          setAutoText(data.text);
+        }
       })
       .catch(() => {});
-  }, [activeSeries]);
+  }, [activeSeries, lang]);
 
   if (view === "indice") return <IndiceView lang={lang} onOpenSeries={onOpenSeries} />;
 
   if (view === "series" && activeSeries) {
     const photos = autoPhotos.length > 0 ? autoPhotos : activeSeries.photos;
+    const fullStory = autoText || activeSeries.fullText[lang];
+    const introStory = autoText ? autoText.slice(0, 260) + (autoText.length > 260 ? "..." : "") : activeSeries.intro[lang];
+
     return (
       <article className="max-w-4xl mx-auto px-6 py-14 md:py-20 space-y-12">
         <header className="max-w-[62ch] space-y-4">
@@ -62,9 +70,9 @@ export function SubViews({
               {activeSeries.years ? ` · ${activeSeries.years}` : ""}
             </p>
           </div>
-          <p className="text-[15px] leading-relaxed text-[#CCCCCC] font-light">
-            {expandedText ? activeSeries.fullText[lang] : activeSeries.intro[lang]}
-          </p>
+          <div className="text-[15px] leading-relaxed text-[#CCCCCC] font-light whitespace-pre-line">
+            {expandedText ? fullStory : introStory}
+          </div>
           <button onClick={() => setExpandedText(!expandedText)} className="text-[13px] text-[#8A8A8A] hover:text-[#EDEDED] transition">
             {expandedText ? (lang === "es" ? "Cerrar texto −" : "Close text −") : (lang === "es" ? "Leer relato completo +" : "Read full story +")}
           </button>
