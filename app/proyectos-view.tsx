@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
 import { BRANCH_TEXTS } from "./branch-texts";
 import { Lang } from "./page";
+import { SeriesCard } from "./series-card";
 
 export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (s: SeriesItem) => void }) {
   const [branch, setBranch] = useState<string | null>(null);
@@ -83,15 +84,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
   );
 
   const renderSeriesCard = (item: SeriesItem) => (
-    <FolderCard
-      key={item.id}
-      cover={item.cover}
-      title={item.title[lang]}
-      subtitle={item.location[lang]}
-      badge={item.years}
-      actionLabel={lang === "es" ? "Ver galería →" : "View gallery →"}
-      onClick={() => onOpenSeries(item)}
-    />
+    <SeriesCard key={item.id} item={item} lang={lang} onClick={() => onOpenSeries(item)} />
   );
 
   const mainBranches = [
