@@ -4,9 +4,10 @@ import React, { useEffect, useState } from "react";
 import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
 import { Header } from "./header";
 import { ProyectosView } from "./proyectos-view";
+import { SeriesCard } from "./series-card";
 import { Slideshow } from "./slideshow";
 import { SubViews } from "./subviews";
-import { SeriesCard } from "./series-card";
+import { ViajesView } from "./viajes-view";
 
 export type Lang = "es" | "en";
 export type View = "home" | "proyectos" | "portfolio" | "viajes" | "indice" | "bio" | "series";
@@ -41,7 +42,10 @@ export default function HomePage() {
       } else if (hash === "proyectos" || hash.startsWith("proyectos/")) {
         setActiveSeries(null);
         setView("proyectos");
-      } else if (["portfolio", "viajes", "indice", "bio"].includes(hash)) {
+      } else if (hash === "viajes" || hash.startsWith("viajes/")) {
+        setActiveSeries(null);
+        setView("viajes");
+      } else if (["portfolio", "indice", "bio"].includes(hash)) {
         setActiveSeries(null);
         setView(hash as View);
       }
@@ -71,7 +75,7 @@ export default function HomePage() {
     openSeries(ARCHIVE[(idx + 1) % ARCHIVE.length]);
   };
 
-  const visibleItems = ARCHIVE.filter((item) => item.block === view);
+  const portfolioItems = ARCHIVE.filter((item) => item.block === "portfolio");
 
   return (
     <div className="min-h-screen bg-[#0E0E0E] text-[#EDEDED] flex flex-col">
@@ -100,15 +104,16 @@ export default function HomePage() {
         )}
 
         {view === "proyectos" && <ProyectosView lang={lang} onOpenSeries={openSeries} />}
+        {view === "viajes" && <ViajesView lang={lang} onOpenSeries={openSeries} />}
 
-        {(view === "portfolio" || view === "viajes") && (
+        {view === "portfolio" && (
           <section className="max-w-5xl mx-auto px-6 py-14 md:py-20">
             <header className="max-w-2xl mb-12 space-y-3">
-              <h1 className="text-[20px] font-normal tracking-wide text-[#EDEDED]">{BLOCK_INFO[view].title[lang]}</h1>
-              <p className="text-[14px] leading-relaxed text-[#8A8A8A]">{BLOCK_INFO[view].description[lang]}</p>
+              <h1 className="text-[20px] font-normal tracking-wide text-[#EDEDED]">{BLOCK_INFO.portfolio.title[lang]}</h1>
+              <p className="text-[14px] leading-relaxed text-[#8A8A8A]">{BLOCK_INFO.portfolio.description[lang]}</p>
             </header>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
-              {visibleItems.map((item) => (
+              {portfolioItems.map((item) => (
                 <SeriesCard key={item.id} item={item} lang={lang} onClick={() => openSeries(item)} />
               ))}
             </div>
