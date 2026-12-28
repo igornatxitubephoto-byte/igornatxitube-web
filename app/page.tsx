@@ -85,7 +85,7 @@ export default function HomePage() {
         {view === "home" && (
           <section className="max-w-5xl mx-auto px-6 py-12 md:py-16 flex flex-col items-center justify-center min-h-[calc(100vh-7rem)]">
             <div className="w-full max-w-4xl">
-              <Slideshow images={heroPhotos} alt="Igor Natxitube" aspectClass="max-h-[72vh]" intervalMs={4500} />
+              <Slideshow images={heroPhotos} alt="Igor Natxitube" aspectClass="h-[62vh] md:h-[72vh]" intervalMs={4500} />
             </div>
             <div className="mt-7 text-center space-y-2">
               <p className="text-[13px] text-[#8A8A8A]">
