@@ -22,7 +22,6 @@ function FolderIntro({ folder, fallback, lang }: { folder: string; fallback: str
 
 export function ViajesView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (s: SeriesItem) => void }) {
   const [subFolder, setSubFolder] = useState<string | null>(null);
-  const [covers, setCovers] = useState<{ incas?: string; nepal?: string }>({});
 
   useEffect(() => {
     const sync = () => {
@@ -34,21 +33,6 @@ export function ViajesView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/photos?folder=viajes/valle_incas")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.cover) setCovers((prev) => ({ ...prev, incas: d.cover }));
-      })
-      .catch(() => {});
-    fetch("/api/photos?folder=viajes/nepal_trekking")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.cover) setCovers((prev) => ({ ...prev, nepal: d.cover }));
-      })
-      .catch(() => {});
   }, []);
 
   const goSub = (next: string | null) => {
@@ -120,13 +104,13 @@ export function ViajesView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (
       </header>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
         <FolderCard
-          cover={covers.incas || "/images/viajes/valle_incas/machupichu/01.jpg"}
+          cover="/images/viajes/PORTADA VALLE SAGRADO INCAS.jpg"
           title={lang === "es" ? "Valle Sagrado de los Incas - Perú" : "Sacred Valley of the Incas - Peru"}
           subtitle={lang === "es" ? "Machu Picchu · Urubamba (2 galerías)" : "Machu Picchu · Urubamba (2 galleries)"}
           onClick={() => goSub("valle_incas")}
         />
         <FolderCard
-          cover={covers.nepal || "/images/viajes/nepal_trekking/everest/01.jpg"}
+          cover="/images/viajes/PORTADA TREK NEPAL.jpg"
           title={lang === "es" ? "Rutas Trekking en Nepal" : "Trekking Routes in Nepal"}
           subtitle="Annapurna · Everest · Langtang (3)"
           onClick={() => goSub("nepal_trekking")}
