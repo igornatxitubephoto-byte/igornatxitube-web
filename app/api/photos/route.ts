@@ -10,14 +10,21 @@ export async function GET(req: NextRequest) {
 
   try {
     if (!fs.existsSync(dirPath)) {
-      return NextResponse.json({ photos: [], text: null });
+      return NextResponse.json({ photos: [], cover: null, text: null });
     }
-    const files = fs
+
+    const allImages = fs
       .readdirSync(dirPath)
       .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
       .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
-    const photos = files.map((file) => `/images/${safeFolder}/${file}`);
+    const coverFile = allImages.find((f) => /^portada/i.test(f));
+    const galleryFiles = allImages.filter((f) => !/^portada/i.test(f));
+
+    const photos = galleryFiles.map((file) => `/images/${safeFolder}/${file}`);
+    const cover = coverFile
+      ? `/images/${safeFolder}/${coverFile}`
+      : photos[0] || null;
 
     let text: string | null = null;
     const textPath = path.join(dirPath, `text.${lang}.txt`);
@@ -25,8 +32,8 @@ export async function GET(req: NextRequest) {
       text = fs.readFileSync(textPath, "utf-8").trim();
     }
 
-    return NextResponse.json({ photos, text });
+    return NextResponse.json({ photos, cover, text });
   } catch {
-    return NextResponse.json({ photos: [], text: null });
+    return NextResponse.json({ photos: [], cover: null, text: null });
   }
 }
