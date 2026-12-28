@@ -88,10 +88,10 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
   );
 
   const mainBranches = [
-    { id: "migraciones", text: BRANCH_TEXTS.migraciones, cover: "/images/proyectos/PORTADA_MR.jpg" },
-    { id: "vidas-de-sal", text: BRANCH_TEXTS.vidasDeSal, cover: "/images/proyectos/PORTADA_VIDAS_D_SAL.jpg" },
-    { id: "potosi", text: BRANCH_TEXTS.potosi, cover: "/images/proyectos/PORTADA_POTOSI.jpg" },
-    { id: "pachamama", text: BRANCH_TEXTS.pachamama, cover: "/images/proyectos/PORTADA_PACHAMAMA.jpg" },
+    { id: "migraciones", text: BRANCH_TEXTS.migraciones, cover: "/images/proyectos/PORTADA MR.jpg" },
+    { id: "vidas-de-sal", text: BRANCH_TEXTS.vidasDeSal, cover: "/images/proyectos/PORTADA VIDAS D SAL.jpg" },
+    { id: "potosi", text: BRANCH_TEXTS.potosi, cover: "/images/proyectos/PORTADA PROYECTO POTOSÍ.jpg" },
+    { id: "pachamama", text: BRANCH_TEXTS.pachamama, cover: "/images/proyectos/PORTADA PACHAMAMA.jpg" },
   ];
 
   if (!branch) {
@@ -133,14 +133,14 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
         </header>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
           <FolderCard
-            cover="/images/proyectos/PORTADA_HINDUISMO.jpg"
+            cover="/images/proyectos/migraciones_religiosas/PORTADA HINDUISMO.jpg"
             title={BRANCH_TEXTS.hinduismo.title[lang]}
             subtitle={BRANCH_TEXTS.hinduismo.description[lang]}
             actionLabel={lang === "es" ? "Explorar serie →" : "Explore series →"}
             onClick={() => goPath("migraciones", "hinduismo")}
           />
           <FolderCard
-            cover="/images/proyectos/PORTADA_CRISTIANISMO.jpg"
+            cover="/images/proyectos/migraciones_religiosas/PORTADA CRISTIANISMO.jpg"
             title={BRANCH_TEXTS.cristianismo.title[lang]}
             subtitle={BRANCH_TEXTS.cristianismo.description[lang]}
             actionLabel={lang === "es" ? "Explorar serie →" : "Explore series →"}
@@ -179,10 +179,10 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
           {!kumbhOpen && (
             <FolderCard
-              cover="/images/proyectos/PORTADA_KMELA.jpg"
+              cover="/images/proyectos/migraciones_religiosas/hinduismo/PORTADA KMELA.jpg"
               title={BRANCH_TEXTS.kumbhMela.title[lang]}
-              subtitle="Haridwar · Nashik · Ujjain · Prayagraj"
-              badge="2010 – 2019 (4)"
+              subtitle="Allahabad · Haridwar · Nashik · Ujjain · Prayagraj"
+              badge="2007 – 2019 (6)"
               actionLabel={lang === "es" ? "Explorar serie →" : "Explore series →"}
               onClick={() => goPath("migraciones", "hinduismo", true)}
             />
