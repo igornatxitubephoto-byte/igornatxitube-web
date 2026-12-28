@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { BLOCK_INFO, SeriesItem } from "./archive";
 import { BioView } from "./bio";
+import { FormattedText } from "./formatted-text";
 import { IndiceView } from "./indice-view";
 import { Lightbox } from "./lightbox";
 import { Lang, View } from "./page";
@@ -50,11 +51,11 @@ export function SubViews({
   if (view === "series" && activeSeries) {
     const photos = autoPhotos.length > 0 ? autoPhotos : activeSeries.photos;
     const fullStory = autoText || activeSeries.fullText[lang];
-    const introStory = autoText ? autoText.slice(0, 260) + (autoText.length > 260 ? "..." : "") : activeSeries.intro[lang];
+    const introStory = autoText ? autoText.slice(0, 320) + (autoText.length > 320 ? "..." : "") : activeSeries.intro[lang];
 
     return (
       <article className="max-w-4xl mx-auto px-6 py-14 md:py-20 space-y-12">
-        <header className="max-w-[62ch] space-y-4">
+        <header className="max-w-[65ch] space-y-5">
           <button onClick={() => onNavigate(activeSeries.block)} className="text-[12px] text-[#8A8A8A] hover:text-[#EDEDED] transition">
             ← {BLOCK_INFO[activeSeries.block].title[lang]}
           </button>
@@ -70,9 +71,10 @@ export function SubViews({
               {activeSeries.years ? ` · ${activeSeries.years}` : ""}
             </p>
           </div>
-          <div className="text-[15px] leading-relaxed text-[#CCCCCC] font-light whitespace-pre-line">
-            {expandedText ? fullStory : introStory}
-          </div>
+          <FormattedText
+            text={expandedText ? fullStory : introStory}
+            className="text-[15px] leading-[1.75] text-[#CCCCCC] font-light"
+          />
           <button onClick={() => setExpandedText(!expandedText)} className="text-[13px] text-[#8A8A8A] hover:text-[#EDEDED] transition">
             {expandedText ? (lang === "es" ? "Cerrar texto −" : "Close text −") : (lang === "es" ? "Leer relato completo +" : "Read full story +")}
           </button>
