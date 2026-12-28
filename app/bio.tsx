@@ -22,7 +22,7 @@ export function BioView({ lang }: { lang: Lang }) {
     <section className="max-w-4xl mx-auto px-6 py-14 md:py-20">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
         <div className="md:col-span-5">
-          <Slideshow images={bioPhotos} alt="Igor Natxitube" aspectClass="max-h-[58vh]" intervalMs={4000} />
+          <Slideshow images={bioPhotos} alt="Igor Natxitube" aspectClass="h-[52vh] md:h-[58vh]" intervalMs={4000} />
         </div>
         <div className="md:col-span-7 space-y-8 text-[15px] leading-relaxed font-light text-[#D8D8D8]">
           <div className="space-y-4">
