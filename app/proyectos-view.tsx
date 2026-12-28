@@ -5,6 +5,7 @@ import { ARCHIVE, BLOCK_INFO, SeriesItem } from "./archive";
 import { BRANCH_TEXTS } from "./branch-texts";
 import { Lang } from "./page";
 import { SeriesCard } from "./series-card";
+import { FormattedText } from "./formatted-text";
 
 function BranchIntro({ folder, fallback, lang }: { folder: string; fallback: string; lang: Lang }) {
   const [text, setText] = useState(fallback);
@@ -17,8 +18,8 @@ function BranchIntro({ folder, fallback, lang }: { folder: string; fallback: str
       })
       .catch(() => {});
   }, [folder, fallback, lang]);
-  return <p className="text-[14px] leading-relaxed text-[#8A8A8A] whitespace-pre-line">{text}</p>;
-}
+  return <FormattedText text={text} className="text-[14px] leading-[1.75] text-[#9A9A9A]" />;
+
 
 export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (s: SeriesItem) => void }) {
   const [branch, setBranch] = useState<string | null>(null);
