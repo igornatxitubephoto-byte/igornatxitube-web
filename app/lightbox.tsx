@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ProtectedPhoto } from "./protected-photo";
 
 export function Lightbox({
   photos,
@@ -18,7 +19,12 @@ export function Lightbox({
   if (index === null) return null;
   return (
     <div onClick={onClose} className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 md:p-10 cursor-zoom-out">
-      <img src={photos[index].src} alt="" className="max-w-full max-h-full object-contain" />
+     <ProtectedPhoto
+      src={photos[index].src}
+      alt=""
+      className="max-w-full max-h-full object-contain"
+      />
+
       <button
         onClick={(e) => {
           e.stopPropagation();
