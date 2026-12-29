@@ -27,11 +27,25 @@ export function IndiceView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (
     <span className="text-[10px] uppercase tracking-[0.14em] text-[#A8A8A8] border border-white/15 px-1.5 py-0.5">Work in progress</span>
   );
 
+  const renderSubGroup = (title: string, hash: string, items: SeriesItem[]) => (
+    <div className="space-y-2 pt-2">
+      <button onClick={() => goToHash(hash)} className="text-[14px] font-normal text-[#D4D4D4] hover:text-white transition text-left">
+        {title} →
+      </button>
+      <div className="pl-4 md:pl-6 border-l border-white/10">
+        <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">{items.map(renderRow)}</ul>
+      </div>
+    </div>
+  );
+
   const branches = [
     { key: "vidas-de-sal" as const, text: BRANCH_TEXTS.vidasDeSal },
     { key: "potosi" as const, text: BRANCH_TEXTS.potosi },
     { key: "pachamama" as const, text: BRANCH_TEXTS.pachamama },
   ];
+
+  const standalonePortfolio = ARCHIVE.filter((s) => s.block === "portfolio" && !s.id.startsWith("kawah-ijen-") && !s.id.startsWith("mani-rimdu-"));
+  const standaloneViajes = ARCHIVE.filter((s) => s.block === "viajes" && !s.id.startsWith("valle-incas-") && !s.id.startsWith("nepal-trekking-"));
 
   return (
     <section className="max-w-4xl mx-auto px-6 py-14 md:py-20 space-y-16">
@@ -115,21 +129,49 @@ export function IndiceView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries: (
         ))}
       </div>
 
-      {(["portfolio", "viajes"] as const).map((blockKey) => (
-        <div key={blockKey} className="space-y-5">
-          <div className="space-y-1.5">
-            <button onClick={() => goToHash(blockKey)} className="text-[17px] font-normal text-[#EDEDED] hover:opacity-75 transition text-left">
-              {BLOCK_INFO[blockKey].title[lang]} →
-            </button>
-            <p className="text-[13px] text-[#8A8A8A]">{BLOCK_INFO[blockKey].description[lang]}</p>
-          </div>
-          <div className="pl-4 md:pl-6 border-l border-white/15">
-            <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
-              {ARCHIVE.filter((s) => s.block === blockKey).map(renderRow)}
-            </ul>
-          </div>
+      <div className="space-y-6">
+        <div className="space-y-1.5">
+          <button onClick={() => goToHash("portfolio")} className="text-[17px] font-normal text-[#EDEDED] hover:opacity-75 transition text-left">
+            {BLOCK_INFO.portfolio.title[lang]} →
+          </button>
+          <p className="text-[13px] text-[#8A8A8A]">{BLOCK_INFO.portfolio.description[lang]}</p>
         </div>
-      ))}
+        <div className="pl-4 md:pl-6 border-l border-white/15 space-y-6">
+          {renderSubGroup(
+            lang === "es" ? "Esclavos del Kawah Ijen · Java - Indonesia" : "Slaves of Kawah Ijen · Java - Indonesia",
+            "portfolio/esclavos_kawahijen",
+            ARCHIVE.filter((s) => s.id.startsWith("kawah-ijen-"))
+          )}
+          {renderSubGroup(
+            lang === "es" ? "Mani Rimdu en el Valle de Khumbu - Nepal" : "Mani Rimdu in the Khumbu Valley - Nepal",
+            "portfolio/mani_rimdu",
+            ARCHIVE.filter((s) => s.id.startsWith("mani-rimdu-"))
+          )}
+          <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">{standalonePortfolio.map(renderRow)}</ul>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        <div className="space-y-1.5">
+          <button onClick={() => goToHash("viajes")} className="text-[17px] font-normal text-[#EDEDED] hover:opacity-75 transition text-left">
+            {BLOCK_INFO.viajes.title[lang]} →
+          </button>
+          <p className="text-[13px] text-[#8A8A8A]">{BLOCK_INFO.viajes.description[lang]}</p>
+        </div>
+        <div className="pl-4 md:pl-6 border-l border-white/15 space-y-6">
+          {renderSubGroup(
+            lang === "es" ? "Valle Sagrado de los Incas - Perú" : "Sacred Valley of the Incas - Peru",
+            "viajes/valle_incas",
+            ARCHIVE.filter((s) => s.id.startsWith("valle-incas-"))
+          )}
+          {renderSubGroup(
+            lang === "es" ? "Rutas Trekking en Nepal" : "Trekking Routes in Nepal",
+            "viajes/nepal_trekking",
+            ARCHIVE.filter((s) => s.id.startsWith("nepal-trekking-"))
+          )}
+          <ul className="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">{standaloneViajes.map(renderRow)}</ul>
+        </div>
+      </div>
     </section>
   );
 }
