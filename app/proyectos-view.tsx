@@ -78,10 +78,10 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
     <SeriesCard key={item.id} item={item} lang={lang} onClick={() => onOpenSeries(item)} />
   );
 
-  const mainBranches = [
+    const mainBranches = [
     { id: "migraciones", text: BRANCH_TEXTS.migraciones, cover: "/images/proyectos/PORTADA MR.jpg" },
     { id: "vidas-de-sal", text: BRANCH_TEXTS.vidasDeSal, cover: "/images/proyectos/PORTADA VIDAS D SAL.jpg" },
-    { id: "potosi", text: BRANCH_TEXTS.potosi, cover: "/images/proyectos/PORTADA PROYECTO POTOSÍ.jpg" },
+    { id: "potosi", text: BRANCH_TEXTS.potosi, cover: "/images/proyectos/PORTADA POTOSI.jpg" },
     { id: "pachamama", text: BRANCH_TEXTS.pachamama, cover: "/images/proyectos/PORTADA PACHAMAMA.jpg" },
   ];
 
