@@ -8,6 +8,7 @@ import { ProyectosView } from "./proyectos-view";
 import { Slideshow } from "./slideshow";
 import { SubViews } from "./subviews";
 import { ViajesView } from "./viajes-view";
+import { ImageShield } from "./image-shield";
 
 export type Lang = "es" | "en";
 export type View = "home" | "proyectos" | "portfolio" | "viajes" | "indice" | "bio" | "series";
@@ -80,6 +81,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#0E0E0E] text-[#EDEDED] flex flex-col">
+      <ImageShield />
       <Header lang={lang} view={view} onLang={setLang} onNavigate={navigate} />
 
       <main className="flex-1">
