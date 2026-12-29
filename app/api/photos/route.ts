@@ -11,6 +11,7 @@ const PORTADA_ALIASES: Record<string, string> = {
   tengboche: "manirimdu",
   santiagotaquile: "taquile",
   chiaraje: "chariaje",
+  cotabambas: "yawar",
 };
 
 const normalize = (str: string) =>
@@ -81,4 +82,3 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ photos: [], cover: null, text: null });
   }
 }
-
