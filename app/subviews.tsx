@@ -23,7 +23,6 @@ export function SubViews({
   onNavigate: (v: View) => void;
   onNextSeries: () => void;
 }) {
-  const [expandedText, setExpandedText] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [autoPhotos, setAutoPhotos] = useState<{ src: string }[]>([]);
   const [autoText, setAutoText] = useState<string | null>(null);
@@ -51,7 +50,6 @@ export function SubViews({
   if (view === "series" && activeSeries) {
     const photos = autoPhotos.length > 0 ? autoPhotos : activeSeries.photos;
     const fullStory = autoText || activeSeries.fullText[lang];
-    const introStory = autoText ? autoText.slice(0, 320) + (autoText.length > 320 ? "..." : "") : activeSeries.intro[lang];
 
     return (
       <article className="max-w-4xl mx-auto px-6 py-14 md:py-20 space-y-12">
@@ -72,12 +70,11 @@ export function SubViews({
             </p>
           </div>
           <FormattedText
-            text={expandedText ? fullStory : introStory}
+            key={`${activeSeries.id}-${lang}`}
+            text={fullStory}
+            lang={lang}
             className="text-[15px] leading-[1.75] text-[#CCCCCC] font-light"
           />
-          <button onClick={() => setExpandedText(!expandedText)} className="text-[13px] text-[#8A8A8A] hover:text-[#EDEDED] transition">
-            {expandedText ? (lang === "es" ? "Cerrar texto −" : "Close text −") : (lang === "es" ? "Leer relato completo +" : "Read full story +")}
-          </button>
         </header>
 
         <div className="space-y-14 pt-4">
@@ -92,7 +89,7 @@ export function SubViews({
           <button onClick={() => onNavigate("indice")} className="text-[#8A8A8A] hover:text-[#EDEDED] transition">
             {lang === "es" ? "Ver índice completo" : "View full index"}
           </button>
-          <button onClick={() => { setExpandedText(false); onNextSeries(); }} className="text-[#EDEDED] hover:opacity-75 transition">
+          <button onClick={onNextSeries} className="text-[#EDEDED] hover:opacity-75 transition">
             {lang === "es" ? "Siguiente serie →" : "Next series →"}
           </button>
         </footer>
