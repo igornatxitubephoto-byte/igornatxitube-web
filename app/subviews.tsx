@@ -7,6 +7,7 @@ import { FormattedText } from "./formatted-text";
 import { IndiceView } from "./indice-view";
 import { Lightbox } from "./lightbox";
 import { Lang, View } from "./page";
+import { ProtectedPhoto } from "./protected-photo";
 
 export function SubViews({
   view,
@@ -80,8 +81,12 @@ export function SubViews({
         <div className="space-y-14 pt-4">
           {photos.map((photo, index) => (
             <figure key={index} onClick={() => setLightboxIndex(index)} className="cursor-zoom-in flex flex-col items-center">
-              <img src={photo.src} alt={`${activeSeries.title[lang]} — ${index + 1}`} className="max-w-full max-h-[82vh] w-auto h-auto object-contain" />
-            </figure>
+              <ProtectedPhoto
+                    src={photo.src}
+                    alt={`${activeSeries.title[lang]} — ${index + 1}`}
+                    className="max-w-full max-h-[82vh] w-auto h-auto object-contain"
+              />
+          </figure>
           ))}
         </div>
 
