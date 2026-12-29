@@ -57,7 +57,7 @@ export function ProyectosView({ lang, onOpenSeries }: { lang: Lang; onOpenSeries
   }) => (
     <article onClick={onClick} className="group cursor-pointer space-y-3.5">
       <div className="relative bg-[#141414] overflow-hidden border border-white/[0.05]">
-        <img src={cover} alt={title} className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.02] transition duration-500" />
+        <img src={encodeURI(cover)} alt={title} className="w-full h-auto aspect-[3/2] object-cover group-hover:scale-[1.02] transition duration-500" />
         <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center p-6 text-center">
           <span className="text-[13px] uppercase tracking-[0.2em] text-white font-normal">{title}</span>
           <span className="mt-2 text-[11px] tracking-widest text-white/75 border-b border-white/40 pb-0.5">{actionLabel}</span>
