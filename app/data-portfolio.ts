@@ -2,14 +2,24 @@ import { SeriesItem } from "./archive";
 
 export const PORTFOLIO_DATA: SeriesItem[] = [
   {
-    id: "esclavos-kawah-ijen",
+    id: "kawah-ijen-volcan",
     block: "portfolio",
-    title: { es: "Esclavos del Kawah Ijen · Java - Indonesia", en: "Slaves of Kawah Ijen · Java - Indonesia" },
+    title: { es: "Esclavos del Kawah Ijen · El volcán", en: "Slaves of Kawah Ijen · The Volcano" },
     location: { es: "Java Oriental, Indonesia", en: "East Java, Indonesia" },
     cover: "/images/portfolio/esclavos_kawahijen/kawahijen/01.jpg",
-    intro: { es: "Porteadores de azufre en el cráter volcánico de Kawah Ijen.", en: "Sulfur carriers in the volcanic crater of Kawah Ijen." },
-    fullText: { es: "Documentación del trabajo de los mineros del azufre en Java.", en: "Documentation of sulfur miners' work in Java." },
+    intro: { es: "Porteadores de azufre descendiendo del cráter volcánico entre gases tóxicos.", en: "Sulfur carriers descending from the volcanic crater amid toxic gases." },
+    fullText: { es: "Documentación del trabajo de los mineros del azufre en el volcán Kawah Ijen.", en: "Documentation of sulfur miners' work at Kawah Ijen volcano." },
     photos: [{ src: "/images/portfolio/esclavos_kawahijen/kawahijen/01.jpg" }],
+  },
+  {
+    id: "kawah-ijen-retratos",
+    block: "portfolio",
+    title: { es: "Esclavos del Kawah Ijen · Retratos", en: "Slaves of Kawah Ijen · Portraits" },
+    location: { es: "Java Oriental, Indonesia", en: "East Java, Indonesia" },
+    cover: "/images/portfolio/esclavos_kawahijen/retratos/01.jpg",
+    intro: { es: "Rostros de los mineros del azufre de Kawah Ijen.", en: "Faces of the sulfur miners of Kawah Ijen." },
+    fullText: { es: "Serie de retratos de los porteadores de azufre en Java.", en: "Portrait series of sulfur carriers in Java." },
+    photos: [{ src: "/images/portfolio/esclavos_kawahijen/retratos/01.jpg" }],
   },
   {
     id: "tratado-pirineos",
