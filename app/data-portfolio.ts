@@ -52,14 +52,24 @@ export const PORTFOLIO_DATA: SeriesItem[] = [
     photos: [{ src: "/images/portfolio/iglesias_norte_etiopia/01.jpg" }],
   },
   {
-    id: "mani-rimdu-nepal",
+    id: "mani-rimdu-tengboche",
     block: "portfolio",
-    title: { es: "Mani Rimdu en el Valle de Khumbu - Nepal", en: "Mani Rimdu in the Khumbu Valley - Nepal" },
-    location: { es: "Tengboche y Thami, Nepal", en: "Tengboche & Thami, Nepal" },
+    title: { es: "Mani Rimdu · Monasterio de Tengboche - Nepal", en: "Mani Rimdu · Tengboche Monastery - Nepal" },
+    location: { es: "Tengboche, Valle de Khumbu, Nepal", en: "Tengboche, Khumbu Valley, Nepal" },
     cover: "/images/portfolio/mani_rimdu/tengboche/01.jpg",
-    intro: { es: "Danzas sagradas budistas de la cultura sherpa.", en: "Sacred Buddhist dances of Sherpa culture." },
-    fullText: { es: "Festival budista de Mani Rimdu en el valle de Khumbu.", en: "Mani Rimdu Buddhist festival in the Khumbu Valley." },
+    intro: { es: "Danzas sagradas budistas en el monasterio de Tengboche.", en: "Sacred Buddhist dances at Tengboche Monastery." },
+    fullText: { es: "Festival budista de Mani Rimdu en Tengboche.", en: "Mani Rimdu Buddhist festival in Tengboche." },
     photos: [{ src: "/images/portfolio/mani_rimdu/tengboche/01.jpg" }],
+  },
+  {
+    id: "mani-rimdu-thami",
+    block: "portfolio",
+    title: { es: "Mani Rimdu · Monasterio de Thami - Nepal", en: "Mani Rimdu · Thami Monastery - Nepal" },
+    location: { es: "Thami, Valle de Khumbu, Nepal", en: "Thami, Khumbu Valley, Nepal" },
+    cover: "/images/portfolio/mani_rimdu/thami/01.jpg",
+    intro: { es: "Rituales y danzas sherpas en el monasterio de altura de Thami.", en: "Sherpa rituals and dances at the high-altitude monastery of Thami." },
+    fullText: { es: "Festival budista de Mani Rimdu en Thami.", en: "Mani Rimdu Buddhist festival in Thami." },
+    photos: [{ src: "/images/portfolio/mani_rimdu/thami/01.jpg" }],
   },
   {
     id: "el-rocio-espana",
@@ -112,4 +122,3 @@ export const PORTFOLIO_DATA: SeriesItem[] = [
     photos: [{ src: "/images/portfolio/paucartambo/01.jpg" }],
   },
 ];
-
