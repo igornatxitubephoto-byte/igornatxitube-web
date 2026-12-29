@@ -9,6 +9,8 @@ const PORTADA_ALIASES: Record<string, string> = {
   tratadodelospirineos: "tratadopirine",
   kawahijen: "kawahijen",
   tengboche: "manirimdu",
+  santiagotaquile: "taquile",
+  chiaraje: "chariaje",
 };
 
 const normalize = (str: string) =>
@@ -16,7 +18,7 @@ const normalize = (str: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/^portada/, "")
+    .replace(/^(sub)?portada/, "")
     .replace(/\.[^.]+$/, "")
     .replace(/[^a-z0-9]/g, "");
 
@@ -48,7 +50,6 @@ export async function GET(req: NextRequest) {
     const rawSubName = path.posix.basename(safeFolder).toLowerCase().replace(/[^a-z0-9]/g, "");
     const searchKey = PORTADA_ALIASES[rawSubName] || rawSubName;
 
-    // Busca la portada en la carpeta padre y en la abuela (para subcarpetas como kawahijen o tengboche)
     const candidateParents = [
       path.posix.dirname(safeFolder),
       path.posix.dirname(path.posix.dirname(safeFolder)),
@@ -62,7 +63,11 @@ export async function GET(req: NextRequest) {
         .readdirSync(parentPath)
         .filter((f) => /^portada.*\.(jpe?g|png|webp)$/i.test(f));
 
-      const match = parentPortadas.find((f) => normalize(f).includes(searchKey));
+      const match = parentPortadas.find((f) => {
+        const cleanFile = normalize(f);
+        return cleanFile.includes(searchKey) || (cleanFile.length >= 4 && searchKey.includes(cleanFile));
+      });
+
       if (match) {
         cover = encodeURI(`/images/${relParent}/${match}`);
         break;
@@ -76,3 +81,4 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ photos: [], cover: null, text: null });
   }
 }
+
