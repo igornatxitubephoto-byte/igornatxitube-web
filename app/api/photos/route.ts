@@ -2,6 +2,24 @@ import fs from "fs";
 import { NextRequest, NextResponse } from "next/server";
 import path from "path";
 
+const PORTADA_ALIASES: Record<string, string> = {
+  mariscadoresdelperu: "maza",
+  iglesiasnorteetiopia: "cristortodox",
+  elrocio: "rocio",
+  tratadodelospirineos: "tratadopirine",
+  kawahijen: "kawahijen",
+  tengboche: "manirimdu",
+};
+
+const normalize = (str: string) =>
+  str
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/^portada/, "")
+    .replace(/\.[^.]+$/, "")
+    .replace(/[^a-z0-9]/g, "");
+
 export async function GET(req: NextRequest) {
   const folder = req.nextUrl.searchParams.get("folder") || "";
   const lang = req.nextUrl.searchParams.get("lang") || "es";
@@ -15,10 +33,10 @@ export async function GET(req: NextRequest) {
     if (fs.existsSync(dirPath)) {
       const files = fs
         .readdirSync(dirPath)
-        .filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !/^portada/i.test(f))
+        .filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !/^(sub)?portada/i.test(f))
         .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
-      photos = files.map((file) => `/images/${safeFolder}/${file}`);
+      photos = files.map((file) => encodeURI(`/images/${safeFolder}/${file}`));
 
       const textPath = path.join(dirPath, `text.${lang}.txt`);
       if (fs.existsSync(textPath)) {
@@ -26,22 +44,28 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // Buscar PORTADA en la carpeta padre que coincida con el nombre de esta subcarpeta
     let cover: string | null = null;
-    const parentRel = path.posix.dirname(safeFolder);
-    const subName = path.posix.basename(safeFolder).toLowerCase().replace(/[^a-z0-9]/g, "");
-    const parentPath = path.join(process.cwd(), "public", "images", parentRel);
+    const rawSubName = path.posix.basename(safeFolder).toLowerCase().replace(/[^a-z0-9]/g, "");
+    const searchKey = PORTADA_ALIASES[rawSubName] || rawSubName;
 
-    if (fs.existsSync(parentPath)) {
+    // Busca la portada en la carpeta padre y en la abuela (para subcarpetas como kawahijen o tengboche)
+    const candidateParents = [
+      path.posix.dirname(safeFolder),
+      path.posix.dirname(path.posix.dirname(safeFolder)),
+    ].filter((p) => p && p !== ".");
+
+    for (const relParent of candidateParents) {
+      const parentPath = path.join(process.cwd(), "public", "images", relParent);
+      if (!fs.existsSync(parentPath)) continue;
+
       const parentPortadas = fs
         .readdirSync(parentPath)
         .filter((f) => /^portada.*\.(jpe?g|png|webp)$/i.test(f));
 
-      const match = parentPortadas.find((f) =>
-        f.toLowerCase().replace(/^portada/, "").replace(/\.[^.]+$/, "").replace(/[^a-z0-9]/g, "").includes(subName)
-      );
+      const match = parentPortadas.find((f) => normalize(f).includes(searchKey));
       if (match) {
-        cover = `/images/${parentRel}/${match}`;
+        cover = encodeURI(`/images/${relParent}/${match}`);
+        break;
       }
     }
 
